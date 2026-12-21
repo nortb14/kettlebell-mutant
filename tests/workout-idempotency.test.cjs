@@ -30,6 +30,7 @@ function form(date,time,weights){return {get:k=>({date,time}[k]),getAll:()=>weig
 const response=(status,data)=>({status,ok:status>=200&&status<300,json:async()=>structuredClone(data)});
 function fixture(){
  const storage=new Map(),events=new Map(),posts=[],messages=[],errors=[];
+ const rewards=[];
  const controls={losePost:false,conflict:false,storageFail:false,confirm:true};
  const fetch=async(url,options={})=>{
   const u=new URL(url),id=u.pathname.split('/events/')[1];
@@ -55,7 +56,7 @@ function fixture(){
    navigator:{onLine:true},document:{visibilityState:'visible'},window:{},fetch,console:{warn:()=>{},error:(...args)=>errors.push(args)},
    confirm:()=>controls.confirm,alert:m=>errors.push(m),clearTimeout:()=>{},
    $:()=>({classList:{add(){}}}),notify:m=>messages.push(m),
-   render(){},refreshWeightPicker(){},setSyncUI(){},showUnlocks(){},
+   render(){},refreshWeightPicker(){},setSyncUI(){},showUnlocks(list,gained){rewards.push({list:JSON.parse(JSON.stringify(list)),gained});},
    validToken:()=>true,authorize:async()=>{},
    calendarRequest:fetch,
    validWeight:k=>Number.isFinite(k)&&k>=1&&k<=100&&Number.isInteger(k*2),
@@ -66,9 +67,9 @@ function fixture(){
    rows:JSON.parse(storage.get('iq.rows')??'[]'),status:''
   });
   vm.runInContext(code,ctx);
-  return {discard:()=>ctx.discardPendingWorkout(),record:async f=>{await ctx.recordWorkout(f);assert.deepEqual(errors,[]);},sync:async()=>{await ctx.sync();assert.deepEqual(errors,[]);},stats:()=>JSON.parse(JSON.stringify(ctx.stats())),award:()=>vm.runInContext("awards(stats()).find(a=>a[1]==='Двойная доза чугуна')[2]",ctx)};
+  return {discard:()=>ctx.discardPendingWorkout(),record:async f=>{await ctx.recordWorkout(f);assert.deepEqual(errors,[]);},sync:async()=>{await ctx.sync();assert.deepEqual(errors,[]);},stats:()=>JSON.parse(JSON.stringify(ctx.stats())),goals:()=>JSON.parse(JSON.stringify(vm.runInContext("nearestGoals(stats())",ctx))),award:()=>vm.runInContext("awards(stats()).find(a=>a[1]==='Двойная доза чугуна')[2]",ctx)};
  }
- return {boot,controls,events,posts,messages,storage,pending:()=>JSON.parse(storage.get('km.pendingWorkout.v1')??'null')};
+ return {boot,controls,events,posts,messages,rewards,storage,pending:()=>JSON.parse(storage.get('km.pendingWorkout.v1')??'null')};
 }
 test('normal write keeps XP, one session and both weights',async()=>{
  const f=fixture(),app=f.boot();
@@ -148,4 +149,40 @@ test('explicit discard removes only the local intent, never the calendar event',
  f.controls.confirm=false;f.boot().discard();assert.ok(f.pending());
  f.controls.confirm=true;f.boot().discard();assert.equal(f.pending(),null);
  assert.equal(f.events.size,1);assert.equal(f.posts.length,1);
+});
+
+
+
+test('v1.7 goals and combined reward screen use existing stats; identical sync does not replay',async()=>{
+ const f=fixture();
+ for(let i=0;i<19;i++){
+  const date=new Date(Date.UTC(2026,10,18+i)).toISOString().slice(0,10),id='seed'+i;
+  f.events.set(id,{id,summary:(i<9?'IQ16':'IQ12')+' Тренировка',start:{dateTime:date+'T12:00:00+03:00'},end:{dateTime:date+'T13:00:00+03:00'}});
+ }
+ const app=f.boot();await app.sync();
+ assert.equal(f.rewards.length,0,'initial import does not replay historical awards');
+ const goals=app.goals();
+ assert.equal(goals.rank.name,'Боец');
+ assert.equal(goals.award[1],'Батя в форме');
+ assert.equal(goals.master.k,16);
+ assert.equal(goals.master.target,10);
+ await app.record(form('2026-12-21','23:40',[12,16]));
+ assert.equal(f.rewards.length,1);
+ assert.equal(f.rewards[0].gained,1);
+ assert.equal(f.rewards[0].list.filter(x=>x.kind==='rank')[0].name,'Боец');
+ assert.ok(f.rewards[0].list.some(x=>x.kind==='award'&&x.name==='Батя в форме'));
+ assert.ok(f.rewards[0].list.some(x=>x.kind==='master'&&x.name==='16 кг · Бронза'));
+ assert.equal(app.stats().n*100,2000);
+ await app.sync();assert.equal(f.rewards.length,1);
+ await app.record(form('2026-12-21','23:45',[16]));
+ assert.equal(app.stats().n*100,2000);
+ assert.equal(f.rewards.at(-1).gained,0);
+ assert.ok(f.rewards.at(-1).list.some(x=>x.name==='Двойная доза чугуна'));
+});
+test('v1.7 next goal does not expose a secret or unused weight',async()=>{
+ const f=fixture(),app=f.boot();
+ await app.sync();const goals=app.goals();
+ assert.equal(goals.rank.name,'Посвящённый');
+ assert.equal(goals.award[1],'Гирю трогал');
+ assert.equal(goals.master,undefined);
 });
