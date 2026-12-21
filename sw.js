@@ -1,6 +1,7 @@
-const CACHE='kettlebell-mutant-v1-6-3';
-const FILES=['./','index.html','style.css?v=1.6.3','app.js?v=1.6.3','pulse-config.js?v=1.6.3','pulse.js?v=1.6.3','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='kettlebell-mutant-v1-7-0';
+const FILES=['./','index.html','style.css?v=1.7.0','app.js?v=1.7.0','pulse-config.js?v=1.7.0','pulse.js?v=1.7.0','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kettlebell-mutant-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const fresh=await fetch(r,{cache:'no-store'});if(!fresh.ok&&r.mode==='navigate')throw Error('Navigation unavailable');return fresh;}catch(err){const cached=await c.match(r);if(cached)return cached;if(r.mode==='navigate')return await c.match('index.html')||Response.error();return Response.error();}})());});
+

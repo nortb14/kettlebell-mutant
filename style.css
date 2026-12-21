@@ -131,3 +131,45 @@ main{grid-template-columns:minmax(0,1fr)}.record-screen{min-width:0}.record-head
 
 /* v1.6.2 explicit save feedback */
 #pulse-save-status{color:var(--gold);font-size:12px;line-height:1.35;min-height:16px;overflow-wrap:anywhere}#pulse-save.primary{background:var(--gold);color:var(--on-accent);font-weight:750}
+
+
+/* v1.7 · MUTANT EXPERIENCE */
+.km-goals{display:grid;gap:0;min-width:0}
+.km-goals h2{margin-bottom:6px}
+.km-goal{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:64px}
+.km-goal:last-child{border-bottom:0;padding-bottom:0}
+.km-goal:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.km-goal-art{display:grid;place-items:center;min-width:0}
+.km-goal-art svg{width:44px;height:44px;display:block}
+.km-goal-body{min-width:0}
+.km-goal-body strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.km-goal-body small{margin-top:2px;font-size:11px}
+.km-goal-body .bar{margin:5px 0 0;height:5px}
+.km-goal-count{align-self:start;margin-top:3px;color:var(--gold);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.km-mutation{max-width:min(420px,calc(100vw - 28px));width:100%;max-height:calc(100dvh - 40px);padding:20px;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:22px;text-align:center;box-shadow:0 12px 60px #0007}
+.km-mutation::backdrop{background:#080b0acc}
+.km-mutation-kicker{font-size:11px;letter-spacing:1.6px;color:var(--gold);font-weight:750;margin:4px 0 10px}
+.km-mutation h2{margin:5px 0 8px;font-size:24px;color:var(--gold);overflow-wrap:anywhere}
+.km-mutation-hero{position:relative;isolation:isolate}
+.km-mutation-hero svg{display:block;width:120px;height:120px;margin:0 auto 6px;animation:km-mutate .8s cubic-bezier(.15,.7,.25,1) both;filter:drop-shadow(0 0 12px #91ce5c55)}
+.km-mutation-hero:before{content:"";position:absolute;z-index:-1;top:10px;left:calc(50% - 50px);width:100px;height:100px;border:2px solid var(--gold);border-radius:50%;animation:km-wave .85s ease-out both;pointer-events:none}
+.km-mutation-xp{color:var(--gold);font-size:18px;font-weight:800;margin:8px 0}
+.km-loot{display:grid;gap:6px;text-align:left;margin:12px 0}
+.km-loot:empty{display:none}
+.km-loot-row{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--control);animation:km-loot-in .35s ease-out both}
+.km-loot-row svg{width:48px;height:48px;display:block}
+.km-loot-row>span{flex:none}
+.km-loot-row>div{min-width:0}
+.km-loot-row strong{display:block;overflow-wrap:anywhere}
+.km-mutation .primary{width:100%;min-height:48px;margin-top:6px}
+.pulse-example{border:1px solid var(--line);border-radius:12px;background:var(--control);padding:10px}
+.pulse-example strong{display:block;font-size:13px;margin-bottom:3px}
+.pulse-example p{font-size:12px;color:var(--muted)}
+@keyframes km-mutate{0%{transform:scale(.6) rotate(-8deg);opacity:0}65%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+@keyframes km-wave{0%{transform:scale(.55);opacity:.8}100%{transform:scale(2);opacity:0}}
+@keyframes km-loot-in{from{transform:translateY(7px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.km-mutation-hero svg,.km-mutation-hero:before,.km-loot-row{animation:none}.km-mutation-hero:before{display:none}}
+@media(max-width:390px){header .brand{font-size:clamp(11px,3.3vw,14px);gap:4px;letter-spacing:0;overflow-wrap:anywhere}header .brand small{font-size:8px}header .brand svg{width:23px;height:26px;flex-shrink:0}header .header-actions{gap:2px}header .icon-button{width:44px;height:44px;padding:8px}.km-goal{grid-template-columns:38px minmax(0,1fr) auto;gap:8px}.km-goal-art svg{width:36px;height:36px}}
+.pulse-panel .pulse-back{width:44px;min-width:44px;flex:none;font-size:24px;line-height:1;padding:0}
+button[data-tab="record"]{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+button[data-tab="record"] .mutation-dna{width:24px;height:24px}
