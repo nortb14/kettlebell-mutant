@@ -87,8 +87,8 @@ document.addEventListener('change',e=>{if(e.target.matches('#add input[name="kg"
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-weight-other],button[data-weight-add]');if(!b)return;const form=b.closest('#add');if(!form)return;const custom=form.querySelector('.weight-custom'),input=custom.querySelector('input'),toggle=form.querySelector('[data-weight-other]');if(b.hasAttribute('data-weight-other')){custom.hidden=!custom.hidden;toggle.setAttribute('aria-expanded',String(!custom.hidden));if(!custom.hidden)input.focus();return;}const k=Number(input.value);if(!input.value||!validWeight(k)){custom.querySelector('.weight-error').textContent='Укажи вес от 1 до 100 кг с шагом 0,5.';return;}const grid=form.querySelector('.weight-grid');let existing=[...grid.querySelectorAll('input[name="kg"]')].find(x=>Number(x.value)===k);if(!existing){const next=[...grid.querySelectorAll('input[name="kg"]')].find(x=>Number(x.value)>k);if(next)next.closest('label').insertAdjacentHTML('beforebegin',weightTile(k,true));else grid.insertAdjacentHTML('beforeend',weightTile(k,true));}else existing.checked=true;const saved=load('km.customWeights',[]);if(!STANDARD_WEIGHTS.includes(k))save('km.customWeights',[...new Set([...(Array.isArray(saved)?saved:[]),k])]);input.value='';custom.querySelector('.weight-error').textContent='';custom.hidden=true;toggle.setAttribute('aria-expanded','false');refreshWeightPicker();});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#custom-kg')){e.preventDefault();e.target.closest('#add').querySelector('[data-weight-add]').click();}});
 const expandedMaster=new Set();document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('details[data-master-weight]')){if(d.open)expandedMaster.add(d.dataset.masterWeight);else expandedMaster.delete(d.dataset.masterWeight);}},true);
-function render(){let s=stats(),next=LEVELS[s.level+1]??LEVELS.at(-1),prev=LEVELS[s.level],a=awards(s);$('#appearance').setAttribute('aria-pressed',String(tab==='appearance'));$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" aria-current="${tab===k?'page':'false'}" class="${tab===k?'active':''}">${navIcon(k)}<span>${v}</span></button>`).join('');let h='';if(tab==='home'){h=`<section class="hero">${rankEmblem(s.level,"hero-rank")}<div><small>УРОВЕНЬ ${s.level+1} / ${LEVELS.length}</small><h1>${NAMES[s.level]}</h1><p class="gold">${fmt(s.n*100)} / ${fmt(next*100)} XP</p>${bar(s.level===LEVELS.length-1?1:s.n-prev,s.level===LEVELS.length-1?1:next-prev)}<small>${s.level===LEVELS.length-1?'Максимальный уровень':`До нового ранга: ${next-s.n} тренировочных дней`}</small></div></section><div class="grid">${tile('Всего тренировочных дней',s.n)}${tile('Рекордная серия',s.best+' дн.')}${tile('Ачивки',a.filter(x=>x[2]>=x[3]).length+' / '+a.length)}${tile('Путь до Гирьевого мутанта',(Math.min(100,s.n/LEVELS.at(-1)*100)).toFixed(1)+'%')}</div>${calendar(s)}<button class="primary" data-tab="record">＋ Записать тренировку</button>`}else if(tab==='awards'){h=awardHall(a)}else if(tab==='arsenal'){h=`<section><h2>Арсенал · мастерство</h2><p class="notice">Мастерство — опыт использования гири определённого веса. Достижение максимального мастерства не обязывает переходить на больший вес.</p><div class="arsenal-grid">${[...new Set([8,12,16,20,24,28,32,36,40,...s.weights])].sort((a,b)=>a-b).map(k=>{let n=new Set(s.rs.filter(r=>r.kg===k).map(r=>r.date)).size,rank=RANKS.reduce((a,v,i)=>n>=v?i:a,-1),t=RANKS[rank+1]??RANKS.at(-1);return arsenalCard(k,n,rank,t)}).join('')}</div></section>`}else if(tab==='record'){h=`<section class="record-screen"><div class="record-heading"><button type="button" class="record-back" data-tab="home" aria-label="Назад на главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><h2>Запись тренировки</h2></div><form id="add"><label>Дата<span class="record-native"><input type="date" name="date" max="${today()}" min="${START}" value="${today()}" required><span class="native-value" aria-hidden="true">${nativeDate(today())}</span></span></label><label>Время тренировки (МСК)<span class="record-native"><input type="time" name="time" value="${moscowTime()}" required><span class="native-value" aria-hidden="true">${moscowTime()}</span></span></label>${weightPicker(s)}<button class="primary" type="submit" ${busy?'disabled':''}><svg class="mutation-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3c0 9 14 9 14 18M19 3c0 9-14 9-14 18M7 6h10M7 18h10M9 10h6M9 14h6"/></svg> +1 к мутации</button></form></section>`}else if(tab==='analytics'){h=`<div class="grid">${tile('Текущая серия',s.current+' дн.')}${tile('Всего тренировок',s.sessions)}${tile('Регулярность',(s.n/s.elapsed*100).toFixed(1)+'%')}${tile('Всего дней пути',s.elapsed)}</div>${activityMap(s)}${journeyChart(s)}${arsenalAnalytics(s)}`}else if(tab==='profile'){h=rankHall(s)}else if(tab==='appearance'){h=`${themePanel()}${window.MutantPulse?.panel()??''}`}$('#main').innerHTML=h;}
-function persist(){save('iq.rows',rows);render()}document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.themeChoice){applyTheme(b.dataset.themeChoice);save('iq.theme',theme);render();return;}if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0)}if(b.dataset.day){showDay(b.dataset.day);return;}if(b.dataset.activity){activityOffset=Math.max(0,activityOffset+Number(b.dataset.activity));render();return;}if(b.dataset.month){let d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.month));month=d.toISOString().slice(0,7);render()}if(b.dataset.delete&&confirm('Удалить локальную запись?')){rows=rows.filter(r=>r.id!==b.dataset.delete);persist()}if(b.id==='sync')sync();});document.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);if(e.target.id==='add'){recordWorkout(f)}});let expiresAt=0, busy=false, lastAttempt=0, connectionVersion=0, gisPromise=null;
+function render(){let s=stats(),next=LEVELS[s.level+1]??LEVELS.at(-1),prev=LEVELS[s.level],a=awards(s);$('#appearance').setAttribute('aria-pressed',String(tab==='appearance'));$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-tab="${k}" aria-current="${tab===k?'page':'false'}" class="${tab===k?'active':''}">${navIcon(k)}<span>${v}</span></button>`).join('');let h='';if(tab==='home'){h=`<section class="hero">${rankEmblem(s.level,"hero-rank")}<div><small>УРОВЕНЬ ${s.level+1} / ${LEVELS.length}</small><h1>${NAMES[s.level]}</h1><p class="gold">${fmt(s.n*100)} / ${fmt(next*100)} XP</p>${bar(s.level===LEVELS.length-1?1:s.n-prev,s.level===LEVELS.length-1?1:next-prev)}<small>${s.level===LEVELS.length-1?'Максимальный уровень':`До нового ранга: ${next-s.n} тренировочных дней`}</small></div></section><div class="grid">${tile('Всего тренировочных дней',s.n)}${tile('Рекордная серия',s.best+' дн.')}${tile('Ачивки',a.filter(x=>x[2]>=x[3]).length+' / '+a.length)}${tile('Путь до Гирьевого мутанта',(Math.min(100,s.n/LEVELS.at(-1)*100)).toFixed(1)+'%')}</div>${calendar(s)}<button class="primary" data-tab="record">＋ Записать тренировку</button>`}else if(tab==='awards'){h=awardHall(a)}else if(tab==='arsenal'){h=`<section><h2>Арсенал · мастерство</h2><p class="notice">Мастерство — опыт использования гири определённого веса. Достижение максимального мастерства не обязывает переходить на больший вес.</p><div class="arsenal-grid">${[...new Set([8,12,16,20,24,28,32,36,40,...s.weights])].sort((a,b)=>a-b).map(k=>{let n=new Set(s.rs.filter(r=>r.kg===k).map(r=>r.date)).size,rank=RANKS.reduce((a,v,i)=>n>=v?i:a,-1),t=RANKS[rank+1]??RANKS.at(-1);return arsenalCard(k,n,rank,t)}).join('')}</div></section>`}else if(tab==='record'){h=`<section class="record-screen"><div class="record-heading"><button type="button" class="record-back" data-tab="home" aria-label="Назад на главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><h2>Запись тренировки</h2></div><form id="add"><div id="pending-workout-notice">${pendingWorkoutNotice()}</div><label>Дата<span class="record-native"><input type="date" name="date" max="${today()}" min="${START}" value="${today()}" required><span class="native-value" aria-hidden="true">${nativeDate(today())}</span></span></label><label>Время тренировки (МСК)<span class="record-native"><input type="time" name="time" value="${moscowTime()}" required><span class="native-value" aria-hidden="true">${moscowTime()}</span></span></label>${weightPicker(s)}<button class="primary" type="submit" ${busy?'disabled':''}><svg class="mutation-dna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3c0 9 14 9 14 18M19 3c0 9-14 9-14 18M7 6h10M7 18h10M9 10h6M9 14h6"/></svg> +1 к мутации</button></form></section>`}else if(tab==='analytics'){h=`<div class="grid">${tile('Текущая серия',s.current+' дн.')}${tile('Всего тренировок',s.sessions)}${tile('Регулярность',(s.n/s.elapsed*100).toFixed(1)+'%')}${tile('Всего дней пути',s.elapsed)}</div>${activityMap(s)}${journeyChart(s)}${arsenalAnalytics(s)}`}else if(tab==='profile'){h=rankHall(s)}else if(tab==='appearance'){h=`${themePanel()}${window.MutantPulse?.panel()??''}`}$('#main').innerHTML=h;}
+function persist(){save('iq.rows',rows);render()}document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-discard-pending')){discardPendingWorkout();return;}if(b.dataset.themeChoice){applyTheme(b.dataset.themeChoice);save('iq.theme',theme);render();return;}if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0)}if(b.dataset.day){showDay(b.dataset.day);return;}if(b.dataset.activity){activityOffset=Math.max(0,activityOffset+Number(b.dataset.activity));render();return;}if(b.dataset.month){let d=new Date(month+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.month));month=d.toISOString().slice(0,7);render()}if(b.dataset.delete&&confirm('Удалить локальную запись?')){rows=rows.filter(r=>r.id!==b.dataset.delete);persist()}if(b.id==='sync')sync();});document.addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);if(e.target.id==='add'){recordWorkout(f)}});let expiresAt=0, busy=false, lastAttempt=0, connectionVersion=0, gisPromise=null;
 function nativeDate(value){return value?new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z')):'Выбери дату';}
 function refreshNative(e){const input=e.target;if(!input.matches('#add .record-native input'))return;input.nextElementSibling.textContent=input.type==='date'?nativeDate(input.value):input.value||'Выбери время';}
 document.addEventListener('input',refreshNative);document.addEventListener('change',refreshNative);
@@ -103,14 +103,143 @@ function validToken(){return accessToken&&Date.now()<expiresAt-30000;}
 function moscowTime(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());}
 async function authorize(version){await loadGIS();let response=await new Promise((resolve,reject)=>{tokenClient=google.accounts.oauth2.initTokenClient({client_id:config.client,scope:WRITE_SCOPE,callback:r=>r.error?reject(Error(r.error)):resolve(r),error_callback:r=>reject(Error(r.type||'OAuth error'))});tokenClient.requestAccessToken({prompt:''})});if(version!==connectionVersion)throw Error('Настройки подключения изменились');if(!google.accounts.oauth2.hasGrantedAllScopes(response,WRITE_SCOPE))throw Error('Не предоставлено разрешение на запись событий');accessToken=response.access_token;expiresAt=Date.now()+Number(response.expires_in||3600)*1000;}
 async function calendarRequest(url,options={}){const r=await fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+accessToken}});if(r.status===401){accessToken=null;expiresAt=0;}return r;}
-async function recordWorkout(f){if(busy)return;if(!navigator.onLine){notify('Нет интернета. Тренировка не записана.');return;}const date=String(f.get('date')),weights=[...new Set(f.getAll('kg').map(Number))].sort((a,b)=>a-b),time=String(f.get('time'));const startMs=Date.parse(date+'T'+time+':00+03:00'),now=Date.now(),endMs=startMs+60*60000;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<START||date>today()||!/^\d{2}:\d{2}$/.test(time)||!weights.length||!weights.every(validWeight)||!Number.isFinite(startMs)||startMs>=now){notify('Проверь дату, вес и время тренировки.');return;}const workoutDate=date;busy=true;let version=connectionVersion,calendarId=config.calendar,button=$('#add button[type="submit"]');if(button)button.disabled=true;setSyncUI('Запись тренировки…');let committed=false;try{if(!validToken())await authorize(version);if(version!==connectionVersion)throw Error('Настройки подключения изменились');const base='https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(calendarId)+'/events';let page='';do{let q=new URLSearchParams({timeMin:workoutDate+'T00:00:00+03:00',timeMax:addDays(workoutDate,1)+'T00:00:00+03:00',singleEvents:'true',showDeleted:'false',maxResults:'2500',timeZone:'Europe/Moscow'});if(page)q.set('pageToken',page);let r=await calendarRequest(base+'?'+q);if(!r.ok)throw Error('Проверка календаря: HTTP '+r.status);let j=await r.json();for(let ev of j.items??[]){let existingWeights=parseWeights(ev.summary);if(weights.some(k=>existingWeights.includes(k))&&ev.status!=='cancelled'&&Date.parse(ev.start?.dateTime)===startMs){throw Error('Такая тренировка уже есть в календаре');}}page=j.nextPageToken||'';}while(page);if(version!==connectionVersion)throw Error('Настройки подключения изменились');const payload={summary:weights.map(k=>'IQ'+k).join(' ')+' Тренировка',description:'Записано через KETTLEBELL MUTANT. Длительность по умолчанию: 60 минут.',extendedProperties:{private:{kmCompleted:'true'}},start:{dateTime:new Date(startMs).toISOString(),timeZone:'Europe/Moscow'},end:{dateTime:new Date(endMs).toISOString(),timeZone:'Europe/Moscow'},reminders:{useDefault:false},transparency:'transparent'};const r=await calendarRequest(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error('Запись календаря: HTTP '+r.status);committed=true;save('km.lastWorkoutWeights',weights);}catch(err){notify('Запись не подтверждена: '+err.message+'. Перед повтором проверь календарь.');}finally{busy=false;if(button)button.disabled=false;refreshWeightPicker();setSyncUI();if(committed){tab='home';render();await sync(true,true);}}}
+// Persist the exact write intent before sending POST. Never generate a new ID
+// for an uncertain write, even if the form's default time has changed.
+const PENDING_WORKOUT_KEY='km.pendingWorkout.v1';
+function pendingWorkout(){
+ const raw=localStorage.getItem(PENDING_WORKOUT_KEY);
+ if(raw===null)return null;
+ const op=JSON.parse(raw);
+ if(!op||!/^km[0-9a-f]{32}$/.test(op.id)||typeof op.calendarId!=='string'||
+    !Number.isFinite(op.startMs)||!Array.isArray(op.weights)||!op.weights.length||
+    !op.weights.every(validWeight)||!/^\d{4}-\d{2}-\d{2}$/.test(op.date)||
+    !/^\d{2}:\d{2}$/.test(op.time)||Date.parse(op.date+'T'+op.time+':00+03:00')!==op.startMs)
+   throw Error('Повреждены данные незавершённой записи');
+ return op;
+}
+function pendingWorkoutNotice(){
+ try{
+  const op=pendingWorkout();
+  return op?'<p class="notice" role="status">Незавершённая запись: '+esc(op.date)+' '+esc(op.time)+' МСК · '+esc(op.weights.join(' / '))+' кг. Следующее нажатие восстановит именно её после подтверждения.</p><button type="button" class="weight-other" data-discard-pending>Отказаться от восстановления</button>':'';
+ }catch{return '<p class="notice" role="status">Не удалось прочитать незавершённую запись. Новая запись заблокирована.</p>';}
+}
+function discardPendingWorkout(){
+ if(busy)return;
+ try{
+  const op=pendingWorkout();
+  if(!op)return;
+  if(!confirm('Отказаться от восстановления? Проверь Google Calendar: запись могла уже сохраниться. Это действие не удаляет событие из календаря.'))return;
+  if(pendingWorkout()?.id!==op.id)return;
+  localStorage.removeItem(PENDING_WORKOUT_KEY);
+  render();notify('Восстановление отменено');
+ }catch(err){notify('Не удалось отменить восстановление: '+err.message,true);}
+}
+function newWorkoutOperation(calendarId,date,time,startMs,weights){
+ return {id:'km'+crypto.randomUUID().replace(/-/g,''),calendarId,date,time,startMs,weights};
+}
+function workoutPayload(op){
+ return {id:op.id,summary:op.weights.map(k=>'IQ'+k).join(' ')+' Тренировка',
+ description:'Записано через KETTLEBELL MUTANT. Длительность по умолчанию: 60 минут.',
+ extendedProperties:{private:{kmCompleted:'true',kmOperationId:op.id}},
+ start:{dateTime:new Date(op.startMs).toISOString(),timeZone:'Europe/Moscow'},
+ end:{dateTime:new Date(op.startMs+60*60000).toISOString(),timeZone:'Europe/Moscow'},
+ reminders:{useDefault:false},transparency:'transparent'};
+}
+function isConfirmedWorkout(ev,op){
+ return ev?.id===op.id&&ev.status!=='cancelled'&&ev.extendedProperties?.private?.kmOperationId===op.id;
+}
+function finishWorkout(op){
+ // Do not clear another tab's intent.
+ if(pendingWorkout()?.id===op.id){
+  save('km.lastWorkoutWeights',op.weights);
+  localStorage.removeItem(PENDING_WORKOUT_KEY);
+ }
+}
+async function confirmWorkoutResponse(response,op){
+ if(!response.ok)throw Error('Подтверждение записи: HTTP '+response.status);
+ const ev=await response.json();
+ if(!isConfirmedWorkout(ev,op))throw Error('Событие не соответствует незавершённой записи или удалено');
+ return ev;
+}
+async function writeWorkout(base,op,retry){
+ const url=base+'/'+encodeURIComponent(op.id);
+ if(retry){
+  const found=await calendarRequest(url);
+  if(found.status!==404)return confirmWorkoutResponse(found,op);
+ }
+ const r=await calendarRequest(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(workoutPayload(op))});
+ if(r.status===409)return confirmWorkoutResponse(await calendarRequest(url),op);
+ return confirmWorkoutResponse(r,op);
+}
+async function recordWorkout(f){
+ if(busy)return;
+ if(!navigator.onLine){notify('Нет интернета. Тренировка не записана.');return;}
+ let op;
+ try{op=pendingWorkout();}catch(err){notify('Запись не подтверждена: '+err.message,true);return;}
+ const retry=Boolean(op);
+ if(retry){
+  if(op.calendarId!==config.calendar){notify('Незавершённая запись относится к другому календарю.',true);return;}
+  if(!confirm('Восстановить запись '+op.date+' '+op.time+' МСК · '+op.weights.join(' / ')+' кг? Проверь, что подключён тот же аккаунт Google. Новые параметры формы пока не будут записаны.'))return;
+ }else{
+  const date=String(f.get('date')),time=String(f.get('time')),weights=[...new Set(f.getAll('kg').map(Number))].sort((a,b)=>a-b);
+  const startMs=Date.parse(date+'T'+time+':00+03:00');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<START||date>today()||!/^\d{2}:\d{2}$/.test(time)||!weights.length||!weights.every(validWeight)||!Number.isFinite(startMs)||startMs>=Date.now()){
+   notify('Проверь дату, вес и время тренировки.');return;
+  }
+  op=newWorkoutOperation(config.calendar,date,time,startMs,weights);
+ }
+ busy=true;
+ const version=connectionVersion,calendarId=config.calendar,button=$('#add button[type="submit"]');
+ if(button)button.disabled=true;
+ setSyncUI(retry?'Восстановление записи…':'Запись тренировки…');
+ let committed=false;
+ try{
+  if(!validToken())await authorize(version);
+  if(version!==connectionVersion)throw Error('Настройки подключения изменились');
+  const base='https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(calendarId)+'/events';
+  if(!retry){
+   // Preserve the existing exact-start duplicate check for older/manual events.
+   let page='';
+   do{
+    const q=new URLSearchParams({timeMin:op.date+'T00:00:00+03:00',timeMax:addDays(op.date,1)+'T00:00:00+03:00',singleEvents:'true',showDeleted:'false',maxResults:'2500',timeZone:'Europe/Moscow'});
+    if(page)q.set('pageToken',page);
+    const r=await calendarRequest(base+'?'+q);
+    if(!r.ok)throw Error('Проверка календаря: HTTP '+r.status);
+    const j=await r.json();
+    for(const ev of j.items??[]){
+     if(op.weights.some(k=>parseWeights(ev.summary).includes(k))&&ev.status!=='cancelled'&&Date.parse(ev.start?.dateTime)===op.startMs)
+      throw Error('Такая тренировка уже есть в календаре');
+    }
+    page=j.nextPageToken||'';
+   }while(page);
+   if(version!==connectionVersion)throw Error('Настройки подключения изменились');
+   if(pendingWorkout())throw Error('Сначала восстанови незавершённую запись');
+   // Fail closed if storage is unavailable: do not send an untracked POST.
+   save(PENDING_WORKOUT_KEY,op);
+  }
+  await writeWorkout(base,op,retry);
+  finishWorkout(op);
+  committed=true;
+ }catch(err){
+  notify('Запись не подтверждена: '+err.message+'. При повторе будет использована незавершённая запись, если она сохранена.',true);
+ }finally{
+  busy=false;
+  if(button)button.disabled=false;
+  if(committed){tab='home';render();}else if(tab==='record'){
+   const notice=$('#pending-workout-notice');
+   if(notice)notice.innerHTML=pendingWorkoutNotice();
+  }
+  refreshWeightPicker();setSyncUI();
+  if(committed)await sync(true,true);
+ }
+}
 
 async function sync(manual=true,recorded=false,foreground=false){if(busy)return;if(!navigator.onLine){if(manual)notify('Автономный режим',true);return;}if(!manual&&document.visibilityState==='hidden')return;if(!manual&&!validToken()){setSyncUI();return;}if(!manual&&!foreground&&Date.now()-lastAttempt<30000)return;busy=true;lastAttempt=Date.now();let version=connectionVersion;if(manual){clearTimeout(notify.timer);notify.timer=null;setSyncUI('Сканирование данных мутации…');}else{$('#sync').classList.add('syncing');}try{if(!validToken())await authorize(version);if(version!==connectionVersion)return;const requestToken=accessToken,calendarId=config.calendar;
 let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:00',timeMax:new Date().toISOString(),singleEvents:'true',showDeleted:'false',maxResults:'2500',timeZone:'Europe/Moscow'});if(page)p.set('pageToken',page);let r=await fetch('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(calendarId)+'/events?'+p,{headers:{Authorization:'Bearer '+requestToken}});if(!r.ok){if(r.status===401){accessToken=null;expiresAt=0;}throw Error('Google Calendar: HTTP '+r.status)}let j=await r.json();for(let ev of j.items??[]){let weights=parseWeights(ev.summary);if(!weights.length||ev.status==='cancelled'||!ev.start?.dateTime||!ev.end?.dateTime||!Number.isFinite(Date.parse(ev.end.dateTime))||(Date.parse(ev.end.dateTime)>Date.now()&&ev.extendedProperties?.private?.kmCompleted!=='true')||!Number.isFinite(Date.parse(ev.start.dateTime))||Date.parse(ev.start.dateTime)>Date.now())continue;let date=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ev.start.dateTime));for(const kg of weights)result.push({date,kg,min:Math.max(0,Math.round((Date.parse(ev.end.dateTime)-Date.parse(ev.start.dateTime))/60000)),id:ev.id})}page=j.nextPageToken||''}while(page);let unique=new Map();for(let r of result){let key=r.id+'|'+r.kg;if(!unique.has(key))unique.set(key,r)}if(version!==connectionVersion)return;let before=stats(),hadSync=Boolean(load('iq.synced',false))&&load('iq.awardVersion','')==='1.3.0',beforeAwards=new Set(awards(before).filter(a=>a[2]>=a[3]).map(a=>a[0].id));rows=[...unique.values(),...rows.filter(r=>r.local)];status='Последняя синхронизация · '+new Date().toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});save('iq.status',status);save('iq.synced',true);save('iq.awardVersion','1.3.0');save('iq.rows',rows);let after=stats();if(tab!=='record'&&!(tab==='appearance'&&window.MutantPulse?.isBusy()))render();let gained=after.ds.filter(d=>!before.ds.includes(d)).length;let unlocked=awards(after).filter(a=>a[2]>=a[3]&&!beforeAwards.has(a[0].id));if(manual||recorded||after.sessions>before.sessions){let msg=after.sessions>before.sessions?workoutMessage(before,after):manual?(JSON.stringify(before.rs)!==JSON.stringify(after.rs)?'Данные мутации обновлены':'Данные актуальны'):'Данные актуальны';if(before.n<400&&after.n>=400)msg='Мутация завершена. Ты больше не человек!';else if(before.level<after.level&&before.n>0)msg='Новая стадия мутации!';else if(after.weights.some(k=>{const count=x=>new Set(x.rs.filter(r=>r.kg===k).map(r=>r.date)).size;return RANKS.slice(6).some(t=>count(before)<t&&count(after)>=t);}))msg='Твоя гиря тоже мутирует!';notify(msg);}if(hadSync&&unlocked.length)showUnlocks(unlocked);setSyncUI();}catch(err){console.error('Calendar sync failed',err);if(manual){const detail=String(err?.message||err).replace(/Bearer\s+\S+/gi,'[redacted]').slice(0,200);notify('Ошибка: '+detail,true);alert('Ошибка синхронизации: '+detail);}else setSyncUI(undefined,undefined);}finally{busy=false;setSyncUI();}}
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.6.2';
+const APP_VERSION='1.6.3';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
