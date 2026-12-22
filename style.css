@@ -415,3 +415,65 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 @keyframes km-blood-seal-shard{0%{opacity:0;transform:rotate(var(--a)) translateX(21px) scale(.25)}24%{opacity:.95}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--dist)) rotate(80deg) scale(.45)}}
 @media(max-height:650px){.reward-forged .km-reward-stage{height:clamp(175px,41dvh,255px)}.reward-forged h2{font-size:25px}.km-forge-emblem{width:min(46%,145px)}}
 @media(prefers-reduced-motion:reduce){.km-forge-chain,.km-forge-strike,.km-forge-wave,.km-forge-sparks,.km-blood-seal,.km-blood-shards{display:none!important}.km-forge-ring,.km-forge-emblem{transform:translate(-50%,-50%)!important}.km-forge-ring{opacity:.65!important}.km-forge-aura{opacity:.24!important}}
+
+/* Short, distinct reward ceremonies for common, rare and epic awards/ranks. */
+.reward-lower .km-reward-stage{width:100%;height:220px;margin:6px 0 11px;border-radius:12px;overflow:hidden;background:#101419}
+.reward-lower.reward-rare .km-reward-stage{height:240px;background:#091320}
+.reward-lower.reward-epic .km-reward-stage{height:285px;background:#170c25}
+.reward-lower .km-reward-fx{display:none}
+.reward-lower .km-reward-art{width:100%;height:100%;filter:none;animation:none}
+.km-tier-stage{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;--tier-glow:var(--reward-color);--tier-light:#fff}
+.km-tier-common{background:radial-gradient(ellipse at 50% 46%,#34414a,#141b21 55%,#0b1014 92%)}
+.km-tier-rare{--tier-light:#bfe7ff;background:radial-gradient(ellipse at 50% 46%,#173b66,#0b2038 55%,#080f1c 93%)}
+.km-tier-epic{--tier-light:#e4caff;background:radial-gradient(ellipse at 50% 45%,#45236e,#211035 55%,#10091c 93%)}
+.km-tier-emblem{position:absolute;z-index:4;left:50%;top:50%;width:clamp(115px,43%,165px);aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.km-tier-emblem svg{width:100%;height:100%;max-height:100%;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--tier-glow) 65%,transparent))}
+.km-tier-common .km-tier-emblem{animation:km-assembly-emblem 1.15s cubic-bezier(.15,.7,.25,1) both}
+.km-assembly-frame{position:absolute;left:50%;top:50%;width:clamp(155px,60%,215px);aspect-ratio:1;border:1px solid #81919f;border-radius:20%;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(145deg,#9aa8b315,transparent 58%,#a6b0bd18);box-shadow:inset 0 0 12px #a5b0bc24,0 0 6px #b3c9df30;animation:km-assembly-frame .85s ease-out both}
+.km-assembly-jaw{position:absolute;left:50%;top:50%;z-index:3;width:58%;height:18%;background:repeating-linear-gradient(130deg,#6e7985 0 1px,#34404a 2px 6px,#27313b 7px 30px);box-shadow:0 0 10px #000b;border:1px solid #aeb8c3;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);animation:km-assembly-jaw 1.05s ease-out both;--jaw-y:-155%;--jaw-end:-220%}
+.km-assembly-jaw.bottom{--jaw-y:60%;--jaw-end:120%;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.km-assembly-sweep{position:absolute;z-index:5;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 43%,#e8f4ff30 49%,#e8f4ff55 50%,transparent 53%);animation:km-assembly-sweep .75s .52s ease-out both}
+@keyframes km-assembly-frame{0%{opacity:0;transform:translate(-50%,-50%) rotate(18deg) scale(1.2)}100%{opacity:.7;transform:translate(-50%,-50%) rotate(45deg) scale(1)}}
+@keyframes km-assembly-jaw{0%{opacity:0;transform:translate(-50%,var(--jaw-end)) scaleX(.8)}40%{opacity:1;transform:translate(-50%,var(--jaw-y)) scaleX(1)}60%{opacity:1;transform:translate(-50%,var(--jaw-y)) scaleX(1)}100%{opacity:0;transform:translate(-50%,var(--jaw-end)) scaleX(.9)}}
+@keyframes km-assembly-emblem{0%{opacity:0;transform:translate(-50%,-45%) scale(.75);filter:brightness(.5)}42%{opacity:1;transform:translate(-50%,-50%) scale(.94);filter:brightness(.8)}72%{transform:translate(-50%,-50%) scale(1.035);filter:brightness(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
+@keyframes km-assembly-sweep{0%{opacity:0;transform:translateX(-65%)}20%{opacity:.7}100%{opacity:0;transform:translateX(65%)}}
+/* Rare: the emblem is charged by two intersecting kinetic rings, followed by one controlled pulse. */
+.km-tier-rare .km-tier-emblem{width:clamp(120px,46%,180px);animation:km-ion-emblem 2.1s cubic-bezier(.12,.75,.22,1) both}
+.km-tier-rare .km-tier-emblem svg{filter:drop-shadow(0 0 12px #60a5fa99)}
+.km-ion-orbit{position:absolute;z-index:2;left:50%;top:50%;width:clamp(175px,69%,250px);aspect-ratio:1;border:2px solid #79c4ff;border-radius:50%;box-shadow:0 0 12px #51a5ff69,inset 0 0 10px #51a5ff40;animation:km-ion-orbit-a 2.5s cubic-bezier(.15,.7,.25,1) both}
+.km-ion-orbit.orbit-b{width:clamp(164px,62%,225px);border-color:#bfe7ff;border-style:dashed;border-width:1px;animation:km-ion-orbit-b 2.6s cubic-bezier(.15,.7,.25,1) both}
+.km-ion-core{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at center,#87d4ff99 0, #3e94ff55 12%,transparent 53%);animation:km-ion-core 2.3s ease-out both}
+.km-ion-wave{position:absolute;z-index:3;top:50%;left:50%;width:76%;aspect-ratio:1;border:2px solid #9ed5ff;border-radius:50%;box-shadow:0 0 14px #4ba9ff;animation:km-ultimate-shock 1.3s .8s ease-out both}
+.km-tier-particles{position:absolute;inset:0;z-index:5;pointer-events:none}
+.km-tier-particles i{position:absolute;top:50%;left:50%;width:4px;height:7px;margin:-2px;box-shadow:0 0 6px var(--tier-glow);border-radius:1px;background:var(--tier-light);animation:km-tier-particle 1.4s calc(.75s + var(--delay)) ease-out both}
+@keyframes km-ion-orbit-a{0%{opacity:0;transform:translate(-50%,-50%) rotate(-85deg) scale(.5,.2)}36%{opacity:1;transform:translate(-50%,-50%) rotate(-28deg) scale(1,.73)}100%{opacity:.65;transform:translate(-50%,-50%) rotate(10deg) scale(1)}}
+@keyframes km-ion-orbit-b{0%{opacity:0;transform:translate(-50%,-50%) rotate(85deg) scale(.3,.55)}42%{opacity:.9;transform:translate(-50%,-50%) rotate(28deg) scale(1,.85)}100%{opacity:.52;transform:translate(-50%,-50%) rotate(-20deg) scale(1)}}
+@keyframes km-ion-core{0%{opacity:0;transform:scale(.3)}42%{opacity:.85;transform:scale(.8)}100%{opacity:.25;transform:scale(1.15)}}
+@keyframes km-ion-emblem{0%{opacity:0;transform:translate(-50%,-50%) scale(.5);filter:brightness(.4)}42%{opacity:1;transform:translate(-50%,-50%) scale(.9);filter:brightness(.85)}68%{transform:translate(-50%,-50%) scale(1.065);filter:brightness(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
+@keyframes km-tier-particle{0%{opacity:0;transform:rotate(var(--a)) translateX(25px) scale(.4)}20%{opacity:.85}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--dist)) scale(.25)}}
+/* Epic: violet dimensional gate; polygonal seals open and release the individual emblem. */
+.km-tier-epic .km-tier-emblem{width:clamp(130px,50%,190px);animation:km-portal-emblem 3.2s cubic-bezier(.13,.72,.23,1) both}
+.km-tier-epic .km-tier-emblem svg{filter:drop-shadow(0 0 11px #bc83ffa0) drop-shadow(0 0 18px #8040ee70)}
+.km-portal-field{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,#b78cfb65 0,#8841e832 27%,transparent 60%),repeating-conic-gradient(from 25deg,#b77cff11 0deg 3deg,transparent 3deg 24deg);mask-image:radial-gradient(circle,black 15%,transparent 80%);animation:km-portal-field 3.4s ease-out both}
+.km-portal-ring{position:absolute;z-index:1;top:50%;left:50%;width:clamp(200px,76%,270px);aspect-ratio:1;border:2px solid #a774fc;border-radius:23%;background:linear-gradient(140deg,#a878ff15,transparent 55%,#a878ff20);box-shadow:0 0 16px #9a55ff55,inset 0 0 12px #b77cff44;animation:km-portal-ring 3.5s cubic-bezier(.14,.7,.25,1) both}
+.km-portal-ring.inner{width:clamp(185px,65%,240px);border:1px dashed #e1c4ff;border-radius:50%;background:none;animation:km-portal-inner 3.3s cubic-bezier(.14,.7,.25,1) both}
+.km-portal-shutter{position:absolute;z-index:5;left:0;top:0;width:100%;height:100%;background:linear-gradient(135deg,#10091de6,#3d1c5ccd,#170b2deb);box-shadow:inset 0 0 20px #a36bff44;animation:km-portal-shutter 2.8s cubic-bezier(.35,.05,.22,1) both;pointer-events:none}
+.km-portal-shutter.left{clip-path:polygon(0 0,58% 0,45% 28%,53% 45%,42% 60%,51% 76%,44% 100%,0 100%);--travel:-68%;--rotation:-10deg}
+.km-portal-shutter.right{clip-path:polygon(58% 0,100% 0,100% 100%,44% 100%,51% 76%,42% 60%,53% 45%,45% 28%);--travel:68%;--rotation:10deg}
+.km-portal-wave{position:absolute;z-index:6;left:50%;top:50%;width:83%;aspect-ratio:1;border:2px solid #d5b3ff;border-radius:50%;box-shadow:0 0 22px #ac6dff,inset 0 0 14px #9c64ff;animation:km-ultimate-shock 1.8s 1.4s ease-out both;pointer-events:none}
+.km-tier-epic .km-tier-particles{z-index:6}
+.km-tier-epic .km-tier-particles i{width:7px;height:10px;clip-path:polygon(50% 0,100% 38%,70% 100%,0 65%);background:linear-gradient(145deg,#ead8ff,#aa6bff,#4e2389);animation-delay:calc(1.3s + var(--delay));animation-duration:1.75s}
+@keyframes km-portal-field{0%{opacity:.1;transform:scale(.55) rotate(-35deg)}48%{opacity:.85;transform:scale(1.1) rotate(10deg)}100%{opacity:.54;transform:scale(1) rotate(22deg)}}
+@keyframes km-portal-ring{0%{opacity:0;transform:translate(-50%,-50%) rotate(-120deg) scale(.5)}52%{opacity:.9;transform:translate(-50%,-50%) rotate(28deg) scale(1.05)}100%{opacity:.72;transform:translate(-50%,-50%) rotate(45deg) scale(1)}}
+@keyframes km-portal-inner{0%{opacity:0;transform:translate(-50%,-50%) rotate(130deg) scale(.6)}55%{opacity:1;transform:translate(-50%,-50%) rotate(15deg) scale(1.04)}100%{opacity:.65;transform:translate(-50%,-50%) rotate(-25deg) scale(1)}}
+@keyframes km-portal-shutter{0%,24%{opacity:1;transform:none}53%{opacity:.92;transform:translateX(calc(var(--travel) * .2)) rotate(calc(var(--rotation) * .3))}100%{opacity:0;transform:translateX(var(--travel)) rotate(var(--rotation))}}
+@keyframes km-portal-emblem{0%,17%{opacity:0;transform:translate(-50%,-50%) scale(.52);filter:brightness(.25)}45%{opacity:.85;transform:translate(-50%,-50%) scale(.82);filter:brightness(.75)}70%{opacity:1;transform:translate(-50%,-50%) scale(1.07);filter:brightness(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
+.reward-lower.reward-common h2{animation:km-reward-rise .55s .65s both}
+.reward-lower.reward-common .km-reward-flavor{animation:km-reward-rise .5s .8s both}
+.reward-lower.reward-rare h2{animation:km-reward-rise .6s 1.05s both}
+.reward-lower.reward-rare .km-reward-flavor{animation:km-reward-rise .55s 1.25s both}
+.reward-lower.reward-epic h2{animation:km-reward-rise .65s 2s both}
+.reward-lower.reward-epic .km-reward-flavor{animation:km-reward-rise .55s 2.2s both}
+.reward-lower.reward-epic .km-reward-xp{animation:km-reward-rise .5s 2.35s both}
+@media(max-height:650px){.reward-lower .km-reward-stage{height:170px}.reward-lower.reward-rare .km-reward-stage{height:190px}.reward-lower.reward-epic .km-reward-stage{height:215px}.km-tier-emblem{max-width:128px}.km-tier-rare .km-tier-emblem,.km-tier-epic .km-tier-emblem{max-width:147px}.km-portal-ring{max-width:200px}.km-portal-ring.inner{max-width:175px}}
+@media(prefers-reduced-motion:reduce){.km-assembly-jaw,.km-assembly-sweep,.km-ion-wave,.km-portal-shutter,.km-portal-wave,.km-tier-particles{display:none!important}.km-tier-emblem,.km-ion-orbit,.km-portal-ring{transform:translate(-50%,-50%)!important}.km-assembly-frame,.km-portal-ring.outer{transform:translate(-50%,-50%) rotate(45deg)!important}.km-ion-core,.km-portal-field{opacity:.35!important}}

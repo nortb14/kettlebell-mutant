@@ -211,6 +211,14 @@ function forgeRewardGlyph(art,tier){
  const sparks=Array.from({length:24},(_,i)=>`<i style="--x:${10+(i*31)%82}%;--y:${28+(i*17)%56}%;--dx:${(i%2?1:-1)*(25+i%7*15)}px;--dy:${-60-i%8*15}px;--d:${(i%8)*.07}s;--s:${3+i%3*2}px"></i>`).join('');
  return `<div class="km-forge-stage ${tier==='mythic'?'km-forge-crimson':''}" aria-hidden="true"><div class="km-forge-backdrop"></div><div class="km-forge-aura"></div><div class="km-forge-ring outer"></div><div class="km-forge-ring inner"></div><div class="km-forge-chain left"></div><div class="km-forge-chain right"></div><div class="km-forge-emblem">${art}</div><div class="km-forge-strike"></div><div class="km-forge-wave"></div><div class="km-forge-wave echo"></div><div class="km-forge-sparks">${sparks}</div><div class="km-forge-vignette"></div></div>`;
 }
+// Lower rarities have distinct short ceremonies and retain each original emblem.
+function lowerRewardGlyph(art,tier){
+ const particles=tier==='common'?'':Array.from({length:tier==='rare'?12:20},(_,i)=>`<i style="--a:${i*360/(tier==='rare'?12:20)}deg;--delay:${(i%5)*.045}s;--dist:${68+(i%4)*19}px"></i>`).join('');
+ const common='<div class="km-assembly-frame"></div><div class="km-assembly-jaw top"></div><div class="km-assembly-jaw bottom"></div><div class="km-assembly-sweep"></div>';
+ const rare='<div class="km-ion-orbit orbit-a"></div><div class="km-ion-orbit orbit-b"></div><div class="km-ion-core"></div><div class="km-ion-wave"></div>';
+ const epic='<div class="km-portal-field"></div><div class="km-portal-ring outer"></div><div class="km-portal-ring inner"></div><div class="km-portal-shutter left"></div><div class="km-portal-shutter right"></div><div class="km-portal-wave"></div>';
+ return `<div class="km-tier-stage km-tier-${tier}" aria-hidden="true">${tier==='common'?common:tier==='rare'?rare:epic}<div class="km-tier-emblem">${art}</div>${particles?'<div class="km-tier-particles">'+particles+'</div>':''}</div>`;
+}
 function rewardEffects(tier,special){
  const count={common:0,rare:6,epic:10,legendary:14,mythic:12,absolute:16}[tier]||0;
  const sparks=Array.from({length:count},(_,i)=>`<i style="--a:${i*360/count}deg;--delay:${(i%5)*.09}s;--dist:${68+(i%3)*14}px"></i>`).join('');
@@ -234,13 +242,14 @@ function combineSpecialRewards(list){
 function rewardScene(r,gained,index,total){
  const tier=rewardTier(r),special=rewardSpecial(r),tierIndex=REWARD_TIERS.indexOf(tier);
  const forged=!special&&r.kind!=='master'&&(tier==='legendary'||tier==='mythic');
+ const lower=!special&&r.kind!=='master'&&tierIndex<3;
  const color=r.kind==='master'?MASTER_COLORS[r.i+1]:r.kind==='rank'&&r.prestige?PC[r.prestige-1]:RARITIES[tierIndex][2];
  const type=r.pairedAward?'Ранг и достижение получены':r.kind==='award'?'Достижение получено':r.kind==='master'?'Мастерство повышено':r.prestige?'Новый престиж':'Новый ранг';
  const label=r.kind==='award'?RARITIES[r.award[0].group][1]:r.kind==='master'?'Мастерство':r.prestige?'Престиж':RARITIES[tierIndex][1]+' награда';
  const art=r.kind==='award'?`<svg class="km-reward-emblem" viewBox="0 0 140 140" aria-hidden="true">${mutantEmblem(r.award[0],false)}</svg>`:r.kind==='master'?arsenalGlyph(r.k,r.i):r.prestige?prestigeEmblem(r.prestige,false):rankEmblem(r.rank);
  const caption=r.pairedAward?r.pairedAward[0].flavor:r.kind==='award'?r.award[0].flavor:r.kind==='master'?'Твой арсенал эволюционирует.':r.prestige?'Следующая ступень эволюции.':'Новая стадия мутации.';
  const specialLine=special==='blood'?'ЛЕГЕНДА ПРОБУДИЛАСЬ':special==='mutant'?'АБСОЛЮТНАЯ МУТАЦИЯ':forged?(tier==='mythic'?'МИФ ВОПЛОЩЁН':'ЛЕГЕНДА ВЫКОВАНА'):'';
- return `<section class="km-reward-scene reward-${tier} ${special?'reward-'+special:''} ${forged?'reward-forged':''}" style="--reward-color:${color}"><div class="km-reward-kicker">${esc(type)} · ${esc(label)}</div><div class="km-reward-stage">${rewardEffects(tier,special)}<div class="km-reward-art">${special==='mutant'?superMutantGlyph():special==='blood'?bloodMutantGlyph(art):forged?forgeRewardGlyph(art,tier):art}</div></div>${specialLine?`<div class="km-reward-special">${specialLine}</div>`:''}<h2>${esc(r.name)}</h2><p class="km-reward-flavor">${esc(caption)}</p>${gained>0&&index===0?`<div class="km-reward-xp">+${gained*100} XP</div>`:''}${total>1?`<small class="km-reward-counter">Награда ${index+1} из ${total}</small>`:''}</section>`;
+ return `<section class="km-reward-scene reward-${tier} ${special?'reward-'+special:''} ${forged?'reward-forged':''} ${lower?'reward-lower':''}" style="--reward-color:${color}"><div class="km-reward-kicker">${esc(type)} · ${esc(label)}</div><div class="km-reward-stage">${rewardEffects(tier,special)}<div class="km-reward-art">${special==='mutant'?superMutantGlyph():special==='blood'?bloodMutantGlyph(art):forged?forgeRewardGlyph(art,tier):lower?lowerRewardGlyph(art,tier):art}</div></div>${specialLine?`<div class="km-reward-special">${specialLine}</div>`:''}<h2>${esc(r.name)}</h2><p class="km-reward-flavor">${esc(caption)}</p>${gained>0&&index===0?`<div class="km-reward-xp">+${gained*100} XP</div>`:''}${total>1?`<small class="km-reward-counter">Награда ${index+1} из ${total}</small>`:''}</section>`;
 }
 function showUnlocks(list,gained=0){
  if(!list.length)return;
@@ -252,7 +261,7 @@ function showUnlocks(list,gained=0){
  const content=dialog.querySelector('.km-reward-content'),next=dialog.querySelector('[data-reward-next]'),skip=dialog.querySelector('[data-reward-skip]');
  let index=0;
  function paint(){
-  const r=list[index],tier=rewardTier(r),special=rewardSpecial(r);dialog.dataset.rarity=tier;dialog.dataset.special=special;dialog.dataset.ceremony=(!special&&r.kind!=='master'&&(tier==='legendary'||tier==='mythic'))?'forge':special;
+  const r=list[index],tier=rewardTier(r),special=rewardSpecial(r);dialog.dataset.rarity=tier;dialog.dataset.special=special;dialog.dataset.ceremony=(!special&&r.kind!=='master'&&(tier==='legendary'||tier==='mythic'))?'forge':(!special&&r.kind!=='master'&&REWARD_TIERS.indexOf(tier)<3)?tier:special;
   content.innerHTML=rewardScene(r,gained,index,list.length);
   // Readable combined summary for the automatic tour, without nested dialogs.
   if(demo&&list.length>1)content.insertAdjacentHTML('beforeend','<small class="km-reward-demo-loot">Также: '+list.slice(1).map(x=>esc(x.name)).join(' · ')+'</small>');
@@ -409,7 +418,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.7';
+const APP_VERSION='1.8.8';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !demo&&!window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
@@ -437,7 +446,7 @@ const DEMO_STEPS=[
  {tab:'awards',title:'Зал славы · нажми любую ачивку для анимации',ms:9000},
  {tab:'awards',title:'Обычное достижение',ms:4000,award:1},
  {tab:'awards',title:'Редкое достижение',ms:4000,award:17},
- {tab:'awards',title:'Эпическое достижение',ms:4000,award:31},
+ {tab:'awards',title:'Эпическое достижение',ms:5400,award:31},
  {tab:'awards',title:'Легендарное достижение',ms:8500,award:42},
  {tab:'awards',title:'Мифическое достижение',ms:9500,award:49},
  {tab:'awards',title:'Абсолютное достижение',ms:9500,award:50},
@@ -447,7 +456,7 @@ const DEMO_STEPS=[
  {tab:'profile',title:'Глобальные ранги и престиж',ms:8000},
  {tab:'profile',title:'Обычный ранг',ms:4000,rank:1},
  {tab:'profile',title:'Редкий ранг',ms:4000,rank:4},
- {tab:'profile',title:'Эпический ранг',ms:4500,rank:7},
+ {tab:'profile',title:'Эпический ранг',ms:5400,rank:7},
  {tab:'profile',title:'Легендарный ранг',ms:8500,rank:11},
  {tab:'profile',title:'Мифический ранг · Биктор Влуд',ms:9500,rank:14},
  {tab:'profile',title:'Абсолютный ранг · Гирьевой мутант',ms:9500,rank:15},

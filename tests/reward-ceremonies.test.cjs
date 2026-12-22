@@ -90,3 +90,36 @@ test('Biktor has a distinct fracturing crimson seal, and the absolute scene rema
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-forge-chain[^}]+display:none!important/);
  assert.match(source,/i===15\?'Абсолютный'/);
 });
+
+test('all common, rare and epic achievements and ranks get distinct short ceremonies with their own emblem',()=>{
+ const {ctx}=fixture(),cases=[
+  [0,1,16,0,3,'common','km-assembly-jaw','km-assembly-sweep'],
+  [1,17,30,4,6,'rare','km-ion-orbit','km-ion-wave'],
+  [2,31,41,7,9,'epic','km-portal-shutter','km-portal-wave']
+ ];
+ for(const [group,first,last,rfirst,rlast,tier,feature,second] of cases){
+  const rewards=[];
+  for(let id=first;id<=last;id++)rewards.push(award(id,group,'Тест'));
+  for(let rank=rfirst;rank<=rlast;rank++)rewards.push({kind:'rank',rank,name:'Ранг'});
+  for(const reward of rewards){
+   const html=ctx.rewardScene(reward,0,0,1);
+   assert.ok(html.includes('km-tier-'+tier));assert.ok(html.includes(feature));assert.ok(html.includes(second));assert.match(html,/km-tier-emblem/);
+   assert.doesNotMatch(html,/km-forge-stage|km-blood-portrait|km-ultimate-portrait/);
+  }
+ }
+ for(const r of [award(42,3),award(49,4),award(50,5),{kind:'master',i:0,k:12,name:'Мастерство'}])assert.doesNotMatch(ctx.rewardScene(r,0,0,1),/km-tier-stage/);
+});
+test('mixed reward queue resets the ceremony on each item and keeps one XP gain',()=>{
+ const {ctx}=fixture(),d=ctx.showUnlocks([award(1,0),award(17,1),award(31,2),award(42,3)],1);
+ const next=d.nodes['[data-reward-next]'],content=d.nodes['.km-reward-content'];
+ assert.equal(d.dataset.ceremony,'common');assert.match(content.innerHTML,/\+100 XP/);
+ next.onclick();assert.equal(d.dataset.ceremony,'rare');assert.doesNotMatch(content.innerHTML,/\+100 XP/);
+ next.onclick();assert.equal(d.dataset.ceremony,'epic');
+ next.onclick();assert.equal(d.dataset.ceremony,'forge');assert.match(content.innerHTML,/km-forge-stage/);
+});
+test('lower animations support reduced motion and do not load additional visual assets',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8');
+ for(const k of ['km-assembly-emblem','km-ion-emblem','km-portal-emblem'])assert.ok(css.includes('@keyframes '+k));
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-assembly-jaw[^}]+display:none!important/);
+ assert.doesNotMatch(css.slice(css.indexOf('/* Short, distinct reward ceremonies')),/url\(/);
+});
