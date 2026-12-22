@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8');
 const segment=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
-const context=vm.createContext({START:'2026-11-18',Intl,Date});
+const context=vm.createContext({demo:null,START:'2026-11-18',Intl,Date});
 vm.runInContext(segment('function today()','function stats()')+'\n'+segment('function analyticsMonday(','let activityOffset=0;'),context);
 const result=(input,now)=>JSON.parse(JSON.stringify(context.analyticsSummary(input,now)));
 test('unique days, not workout sessions or weight, drive all records',()=>{

@@ -191,3 +191,15 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 .km-stat-row strong{text-align:right;font-size:13px;color:var(--gold);font-variant-numeric:tabular-nums}
 @media(min-width:650px){.km-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:350px){.km-stat-card{padding:9px}.km-stat-grid{gap:7px}.km-stat-row{grid-template-columns:minmax(78px,0.9fr) minmax(0,1fr) 22px;gap:7px}}
+
+/* Presentation controls, isolated from regular screens. */
+.km-demo-active{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.km-demo-active #main{padding-bottom:110px}
+#km-demo-bar{position:fixed;z-index:100;bottom:0;left:0;right:0;max-width:640px;margin:auto;padding:9px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0004}
+.km-demo-caption{display:grid;gap:3px;text-align:center;margin-bottom:8px;font-size:12px;line-height:1.35}
+.km-demo-caption strong{color:var(--gold);font-size:11px;letter-spacing:.06em}
+.km-demo-actions{display:grid;grid-template-columns:44px 1fr 44px 1fr;gap:6px}
+.km-demo-actions button,.km-demo-modal-controls>button{min-height:44px;padding:6px 8px;white-space:nowrap;font-size:13px}
+.km-demo-modal-controls{margin:10px 0 0}
+.km-demo-launch{display:grid;gap:6px;margin-top:14px}
+.km-demo-launch button{min-height:44px}

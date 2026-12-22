@@ -52,7 +52,7 @@ function fixture(){
    removeItem:k=>storage.delete(k)
   };
   const ctx=vm.createContext({
-   localStorage,crypto,Date:Clock,Intl,URLSearchParams,console,
+   demo:null,localStorage,crypto,Date:Clock,Intl,URLSearchParams,console,
    navigator:{onLine:true},document:{visibilityState:'visible'},window:{},fetch,console:{warn:()=>{},error:(...args)=>errors.push(args)},
    confirm:()=>controls.confirm,alert:m=>errors.push(m),clearTimeout:()=>{},
    $:()=>({classList:{add(){}}}),notify:m=>messages.push(m),
