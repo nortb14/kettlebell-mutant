@@ -418,7 +418,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.9';
+const APP_VERSION='1.8.10';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !demo&&!window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
@@ -483,31 +483,47 @@ function demoRewards(step){
 }
 function demoControls(){
  const step=DEMO_STEPS[demo.index],examples=DEMO_STEPS.filter(s=>s.example);
- const heading=step.example?'ПРИМЕРЫ АНИМАЦИЙ · '+(examples.indexOf(step)+1)+' / '+examples.length:'ДЕМО · '+(demo.index+1)+' / '+DEMO_STEPS.length;
- return '<div class="km-demo-caption"><strong>'+heading+'</strong><span>'+esc(step.title)+'</span></div><div class="km-demo-actions"><button type="button" data-demo-action="prev" aria-label="Предыдущий экран" '+(demo.index===0?'disabled':'')+'>‹</button><button type="button" data-demo-action="pause">'+(demo.paused?'Автопоказ':'Пауза')+'</button><button type="button" data-demo-action="next" aria-label="Следующий экран">›</button><button type="button" data-demo-action="exit">Выйти</button></div>';
+ const heading=demo.preview?'ПРОСМОТР АНИМАЦИИ':step.example?'ПРИМЕРЫ АНИМАЦИЙ · '+(examples.indexOf(step)+1)+' / '+examples.length:'ДЕМО · '+(demo.index+1)+' / '+DEMO_STEPS.length;
+ const subtitle=demo.preview?demo.previewName:step.title;
+ const prevDisabled=demo.preview||demo.index===0?'disabled':'';
+ const nextDisabled=demo.preview?'disabled':'';
+ const middle=demo.preview?'<button type="button" data-demo-action="closepreview">Закрыть</button>':'<button type="button" data-demo-action="pause">'+(demo.paused?'Автопоказ':'Пауза')+'</button>';
+ return '<div class="km-demo-caption"><strong>'+heading+'</strong><span>'+esc(subtitle)+'</span></div><div class="km-demo-actions"><button type="button" data-demo-action="prev" aria-label="Предыдущий экран" '+prevDisabled+'>‹</button>'+middle+'<button type="button" data-demo-action="next" aria-label="Следующий экран" '+nextDisabled+'>›</button><button type="button" data-demo-action="exit">Выйти</button></div>';
 }
 function demoRefreshControls(){
- const b=document.querySelector('#km-demo-bar');if(b)b.innerHTML=demoControls();
- const panel=document.querySelector('dialog[data-demo-dialog] .km-demo-modal-controls');
- if(panel&&!demo.preview)panel.innerHTML=demoControls();
+ const bar=document.querySelector('#km-demo-bar');if(bar)bar.innerHTML=demoControls();
 }
 function demoCloseDialog(){
- const d=document.querySelector('dialog[data-demo-dialog]');if(d){d.close();d.remove();}
+ const dialog=document.querySelector('dialog[data-demo-dialog]');
+ if(dialog){
+  // Moving the one real dock out first prevents a dialog close from deleting it.
+  const bar=document.querySelector('#km-demo-bar');if(bar?.parentNode===dialog)document.body.append(bar);
+  dialog.close();dialog.remove();
+ }
 }
 function demoSchedule(){
  clearTimeout(demo.timer);
  if(!demo.paused&&!demo.preview&&document.visibilityState==='visible')demo.timer=setTimeout(()=>{if(demo)demoGo(demo.index+1);},DEMO_STEPS[demo.index].ms);
 }
-function demoShowRewards(list,gained=0,preview=false){
+function demoShowRewards(list,gained=0){
  const dialog=showUnlocks(list,gained);if(!dialog)return;
+ const bar=document.querySelector('#km-demo-bar');
  dialog.dataset.demoDialog='true';
- const button=dialog.querySelector('button');
- button.textContent=preview?'Закрыть анимацию':'Следующий экран';
- button.dataset.demoAction=preview?'closepreview':'next';
- const panel=document.createElement('div');panel.className='km-demo-modal-controls';
- panel.innerHTML=preview?'<button type="button" data-demo-action="exit">Выйти из демо</button>':demoControls();
- dialog.append(panel);
+ const stage=document.createElement('div');stage.className='km-demo-stage-scroll';
+ const card=document.createElement('div');card.className='km-demo-stage-card';
+ // Only the animation content scrolls. Its original action buttons are not part of the demo.
+ for(const child of [...dialog.children]){
+  if(child.tagName==='BUTTON'){child.hidden=true;continue;}
+  card.append(child);
+ }
+ stage.append(card);dialog.append(stage);
+ // A modal dialog is in the browser's top layer: move the existing dock into it.
+ if(bar)dialog.append(bar);
+ demoRefreshControls();
  dialog.addEventListener('cancel',e=>{e.preventDefault();if(demo?.preview)demoClosePreview();else stopDemo();});
+ dialog.addEventListener('close',()=>{
+  if(demo&&bar?.parentNode===dialog){document.body.append(bar);demo.preview=false;demoRefreshControls();}
+ },{once:true});
 }
 function demoGo(index){
  if(!demo)return;
@@ -525,10 +541,10 @@ function demoGo(index){
 }
 function demoOpenAward(id){
  const award=demoAward(id);if(!award)return;
- clearTimeout(demo.timer);demoCloseDialog();demo.paused=true;demo.preview=true;
- demoRefreshControls();demoShowRewards([award],0,true);
+ clearTimeout(demo.timer);demoCloseDialog();demo.paused=true;demo.preview=true;demo.previewName=award.name;
+ demoShowRewards([award]);
 }
-function demoClosePreview(){demoCloseDialog();demo.preview=false;demoRefreshControls();}
+function demoClosePreview(){demoCloseDialog();demo.preview=false;demo.previewName='';demoRefreshControls();}
 function startDemo(){
  if(demo||busy||foregroundRunning||window.MutantPulse?.isBusy()||document.querySelector('dialog[open]')){if(!demo)notify('Дождись завершения текущей операции');return;}
  const data=demoDataset();

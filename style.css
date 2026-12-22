@@ -193,14 +193,14 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 @media(max-width:350px){.km-stat-card{padding:9px}.km-stat-grid{gap:7px}.km-stat-row{grid-template-columns:minmax(78px,0.9fr) minmax(0,1fr) 22px;gap:7px}}
 
 /* Presentation controls, isolated from regular screens. */
-.km-demo-active{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-.km-demo-active #main{padding-bottom:110px}
+.km-demo-active{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.km-demo-active #main{padding-bottom:130px}
 #km-demo-bar{position:fixed;z-index:100;bottom:0;left:0;right:0;max-width:640px;margin:auto;padding:9px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--panel);color:var(--text);border:1px solid var(--gold);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0004}
 .km-demo-caption{display:grid;gap:3px;text-align:center;margin-bottom:8px;font-size:12px;line-height:1.35}
-.km-demo-caption strong{color:var(--gold);font-size:11px;letter-spacing:.06em}
+.km-demo-caption strong{color:var(--gold);font-size:11px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-demo-caption span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em}
 .km-demo-actions{display:grid;grid-template-columns:44px 1fr 44px 1fr;gap:6px}
-.km-demo-actions button,.km-demo-modal-controls>button{min-height:44px;padding:6px 8px;white-space:nowrap;font-size:13px}
-.km-demo-modal-controls{margin:10px 0 0}
+.km-demo-actions button{min-height:44px;padding:6px 8px;white-space:nowrap;font-size:13px}
 .km-demo-launch{display:grid;gap:6px;margin-top:14px}
 .km-demo-launch button{min-height:44px}
 
@@ -477,3 +477,22 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 .reward-lower.reward-epic .km-reward-xp{animation:km-reward-rise .5s 2.35s both}
 @media(max-height:650px){.reward-lower .km-reward-stage{height:170px}.reward-lower.reward-rare .km-reward-stage{height:190px}.reward-lower.reward-epic .km-reward-stage{height:215px}.km-tier-emblem{max-width:128px}.km-tier-rare .km-tier-emblem,.km-tier-epic .km-tier-emblem{max-width:147px}.km-portal-ring{max-width:200px}.km-portal-ring.inner{max-width:175px}}
 @media(prefers-reduced-motion:reduce){.km-assembly-jaw,.km-assembly-sweep,.km-ion-wave,.km-portal-shutter,.km-portal-wave,.km-tier-particles{display:none!important}.km-tier-emblem,.km-ion-orbit,.km-portal-ring{transform:translate(-50%,-50%)!important}.km-assembly-frame,.km-portal-ring.outer{transform:translate(-50%,-50%) rotate(45deg)!important}.km-ion-core,.km-portal-field{opacity:.35!important}}
+
+/* Demo: a single persistent dock, in the same viewport position on pages and animations.
+   Native modal top-layer requires the same dock to be reparented into the modal. */
+dialog[data-demo-dialog][open]{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--bg);color:var(--text);box-shadow:none;animation:none!important;transform:none!important}
+dialog[data-demo-dialog]::backdrop{background:var(--bg);animation:none!important}
+dialog[data-demo-dialog][data-special=mutant][open]{background:#080e0a;color:#d7e6d4}
+dialog[data-demo-dialog][data-special=blood][open]{background:#100709;color:#f7d7db}
+dialog[data-demo-dialog][data-ceremony=forge][open]{background:#100d08;color:#f6e3bd}
+dialog[data-demo-dialog]>.primary,dialog[data-demo-dialog]>button{display:none!important}
+dialog[data-demo-dialog] .km-demo-stage-scroll{flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top,0px)) 10px 12px;-webkit-overflow-scrolling:touch}
+dialog[data-demo-dialog] .km-demo-stage-card{flex:0 0 auto;width:min(100%,490px);margin:auto 0;padding:8px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:center}
+dialog[data-demo-dialog][data-special=mutant] .km-demo-stage-card{background:#080e0a;border-color:#80e54a66}
+dialog[data-demo-dialog][data-special=blood] .km-demo-stage-card{background:#100709;border-color:#fb3a5666}
+dialog[data-demo-dialog][data-ceremony=forge] .km-demo-stage-card{background:#100d08;border-color:var(--reward-color)}
+dialog.km-finale-dialog[data-demo-dialog] .km-demo-stage-card{padding:18px 16px;border-color:#91ce5c77;background:radial-gradient(ellipse at 50% 8%,#91ce5c22 0,transparent 48%),var(--panel)}
+dialog[data-demo-dialog]>#km-demo-bar{position:relative;inset:auto;flex:0 0 auto;width:100%;max-width:640px;margin:0 auto;color:var(--text);z-index:100}
+#km-demo-bar .km-demo-actions button{background:var(--control);color:var(--text);border-color:var(--line)}
+#km-demo-bar .km-demo-actions button:disabled{opacity:.45;cursor:default}
+@media(max-height:650px){dialog[data-demo-dialog] .km-demo-stage-scroll{padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:6px}dialog[data-demo-dialog] .km-demo-stage-card{padding:4px}dialog.km-finale-dialog[data-demo-dialog] .km-demo-stage-card{padding:10px}}

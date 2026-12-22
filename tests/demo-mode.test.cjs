@@ -4,10 +4,14 @@ const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
 const segment=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
 function fixture(){
  const site={main:'',theme:'mutant',saved:[],dialogs:[],bars:[]},listeners={};
- const document={visibilityState:'visible',body:{classList:{add(){},remove(){}},append(el){site.bars.push(el);}},
- querySelector(sel){if(sel==='#km-demo-bar')return site.bars.find(b=>b.id==='km-demo-bar'&&!b.removed)||null;if(sel==='dialog[data-demo-dialog]')return site.dialogs.find(b=>!b.removed)||null;if(sel.includes('.km-demo-modal-controls'))return null;return null;},
- createElement(){return {innerHTML:'',setAttribute(){},remove(){this.removed=true;}};},addEventListener(type,fn){(listeners[type]??=[]).push(fn);}};
- const ctx=vm.createContext({demo:null,START:'2026-11-18',Intl,Date,document,window:{scrollTo(){},MutantPulse:{isBusy:()=>false}},busy:false,foregroundRunning:false,rows:[{date:'2026-12-01',kg:12,id:'real'}],month:'2026-12',tab:'pulse',activityOffset:2,theme:'mutant',expandedMaster:new Set(['12']),notify(){},setSyncUI(){},clearTimeout(){},setTimeout:()=>17,applyTheme(id){ctx.theme=id;},render(){site.main=ctx.tab;},showUnlocks(list,gained){const b={dataset:{}};const d={dataset:{},querySelector:()=>b,append(){},addEventListener(){},close(){},remove(){this.removed=true;},list,gained};site.dialogs.push(d);return d;}});
+ function attach(parent,child){if(child.parentNode?.children){const old=child.parentNode.children;const i=old.indexOf(child);if(i>=0)old.splice(i,1);}child.parentNode=parent;parent.children.push(child);}
+ function el(tag='div'){return {tagName:tag.toUpperCase(),innerHTML:'',children:[],dataset:{},parentNode:null,hidden:false,append(...items){for(const item of items)attach(this,item);},setAttribute(){},remove(){if(this.parentNode?.children){const old=this.parentNode.children,i=old.indexOf(this);if(i>=0)old.splice(i,1);}this.parentNode=null;this.removed=true;}};}
+ const body=el('body');body.classList={add(){},remove(){}};
+ const append=body.append;body.append=function(...items){append.apply(this,items);for(const item of items)if(item.id==='km-demo-bar'&&!site.bars.includes(item))site.bars.push(item);};
+ const document={visibilityState:'visible',body,
+ querySelector(sel){if(sel==='#km-demo-bar')return site.bars.find(b=>!b.removed)||null;if(sel==='dialog[data-demo-dialog]')return site.dialogs.find(b=>!b.removed)||null;return null;},
+ createElement:el,addEventListener(type,fn){(listeners[type]??=[]).push(fn);}};
+ const ctx=vm.createContext({demo:null,START:'2026-11-18',Intl,Date,document,window:{scrollTo(){},MutantPulse:{isBusy:()=>false}},busy:false,foregroundRunning:false,rows:[{date:'2026-12-01',kg:12,id:'real'}],month:'2026-12',tab:'pulse',activityOffset:2,theme:'mutant',expandedMaster:new Set(['12']),notify(){},setSyncUI(){},clearTimeout(){},setTimeout:()=>17,applyTheme(id){ctx.theme=id;},render(){site.main=ctx.tab;},showUnlocks(list,gained){const d=el('dialog'),content=el(),b=el('button'),skip=el('button');d.append(content,b,skip);d.querySelector=()=>b;d.events={};d.addEventListener=(name,fn)=>{d.events[name]=fn;};d.close=()=>{d.events.close?.();};d.list=list;d.gained=gained;site.dialogs.push(d);return d;}});
  vm.runInContext(segment('const LEVELS=','const WRITE_SCOPE=')+'\n'+segment('function today()','const AWARD_DATA=')+'\n'+segment('const AWARD_DATA=','const MUTANT_ART=')+'\n'+source.slice(source.indexOf('/* Presentation mode')),ctx);
  return {ctx,site,listeners};
 }
@@ -59,4 +63,28 @@ test('automatic demo visits all pages first and then exactly six non-repeating a
  assert.equal(site.dialogs.length,6);
  assert.equal(site.dialogs.at(-1).list[0].completion.days,527);
  ctx.demoGo(15);assert.equal(ctx.demo,null);
+});
+
+test('the exact same navigation dock moves into every animation and back, with old dialog buttons hidden',()=>{
+ const {ctx,site}=fixture();ctx.startDemo();const dock=site.bars[0],body=ctx.document.body;
+ assert.equal(dock.parentNode,body);
+ for(let i=9;i<15;i++){
+  ctx.demoGo(i);const d=site.dialogs.at(-1);
+  assert.equal(dock.parentNode,d);assert.equal(site.bars.length,1);
+  assert.ok(d.children.filter(x=>x.tagName==='BUTTON').every(x=>x.hidden));
+  assert.equal(d.children.filter(x=>x.className==='km-demo-stage-scroll').length,1);
+  assert.equal(d.children.filter(x=>x===dock).length,1);
+  assert.match(dock.innerHTML,/data-demo-action="prev"/);
+  assert.match(dock.innerHTML,/data-demo-action="next"/);
+ }
+ ctx.demoGo(3);assert.equal(dock.parentNode,body);
+ ctx.demoOpenAward(49);assert.equal(dock.parentNode,site.dialogs.at(-1));assert.match(dock.innerHTML,/data-demo-action="closepreview"/);
+ ctx.demoClosePreview();assert.equal(dock.parentNode,body);assert.equal(site.bars.length,1);
+ ctx.stopDemo();assert.equal(dock.removed,true);assert.equal(ctx.demo,null);
+});
+test('demo animation modal fills the viewport and its content, not the dock, scrolls',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8');
+ assert.match(css,/dialog\[data-demo-dialog\]\[open\]\{[^}]*height:100dvh[^}]*overflow:hidden/);
+ assert.match(css,/dialog\[data-demo-dialog\] \.km-demo-stage-scroll\{[^}]*overflow-y:auto/);
+ assert.match(css,/dialog\[data-demo-dialog\]>#km-demo-bar\{[^}]*flex:0 0 auto/);
 });
