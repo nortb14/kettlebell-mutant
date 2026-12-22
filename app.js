@@ -304,7 +304,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.8.1';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}

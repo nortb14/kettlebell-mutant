@@ -3,7 +3,9 @@ const TZ='Europe/Moscow',START='2026-11-18',APP_URL='https://nortb14.github.io/k
 const LEVELS=[0,5,10,20,35,50,75,100,125,150,190,230,275,320,366,400,450,520,600,690,780];
 const ACHIEVEMENT_DAYS=[1,3,5,7,10,12,15,18,20,21,25,30,35,40,45,50,55,60,70,75,90,100,125,150,183,200,225,250,275,300,325,350,366];
 const MASTER=[1,10,25,50,100,130,260,390,520,650,780];
+const SLOTS={day:'13:00',evening:'22:45'};
 const MESSAGES = {
+  "progress":[["Прогресс мутации","{target}: осталось {remaining} трен. дн. Продолжаем."],["ДНК на связи","{target} — осталось {remaining} трен. дн. Давай, давай!"],["Следующий рубеж","{target}: до цели {remaining} трен. дн."],["Мутация продолжается","{target} — ещё {remaining} трен. дн. Ты на пути."],["Чугунная цель","{target}: {remaining} трен. дн. до следующей ступени."],["Протокол прогресса","{target}: осталось {remaining} трен. дн. В своём темпе."],["Дальше — больше","{target}: ещё {remaining} трен. дн."],["Эволюция идёт","{target}: осталось {remaining} трен. дн. Держим курс."],["Следующая ступень","{target} — осталось {remaining} трен. дн. Не теряй темп."],["Мутация набирает ход","{target}: до следующей отметки {remaining} трен. дн."]],
   "rank": [
     [
       "ДНК нестабильна",
@@ -435,25 +437,61 @@ function recentRecordMessage(p,s,today,lastSent='',lastFor=()=> ''){
  for(let back=1;back<=2;back++){const date=recordShift(today,-back);if(date<=lastSent)continue;const records=recordsOnDate(s.days,date);if(records.length){const [title,body,category]=pickMessage('records',lastFor,{records:records.map(r=>r.label+': '+r.n+' дн.').join(' · ')});return {date,title,body,category};}}
  return null;
 }
-function tick(){const lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;try{const c=cfg(),now=new Date(),today=dateKey(now),clock=Utilities.formatDate(now,TZ,'HH:mm'),day=new Date(today+'T12:00:00Z').getUTCDay();if(c.p.getProperty('LAST_SENT')===today)return;
- const user=api(c,'apps/'+encodeURIComponent(c.app)+'/users/by/onesignal_id/'+encodeURIComponent(c.user));const raw=user.properties?.tags?.km_pulse;if(!raw)return;const p=JSON.parse(raw);if(!Array.isArray(p.days)||!p.days.includes(day)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(p.time))return;const mins=x=>Number(x.slice(0,2))*60+Number(x.slice(3));const delay=mins(clock)-mins(p.time);if(delay<0||delay>30)return;
- const s=snapshot(now),pendingKey='PENDING_PUSH_'+today;
- // Keep the exact daily message and idempotency key across uncertain deliveries.
- let pendingRaw=c.p.getProperty(pendingKey),pending=pendingRaw?JSON.parse(pendingRaw):null;
- if(!pending){
-  const lastFor=category=>c.p.getProperty('LAST_MESSAGE_'+category)||'';
-  const record=recentRecordMessage(p,s,today,c.p.getProperty('LAST_RECORD_DATE')||'',lastFor);
-  if(!record&&s.days.has(today))return;
-  const [title,body,category]=record?[record.title,record.body,record.category]:chooseMessage(p,s,today,lastFor);
-  const id=c.p.getProperty('IDEMPOTENCY_'+today)||Utilities.getUuid();
-  pending={id,title,body,category,recordDate:record?.date||''};c.p.setProperty(pendingKey,JSON.stringify(pending));c.p.setProperty('IDEMPOTENCY_'+today,id);
- }
- // Respect opt-out or a workout registered after preparing a regular reminder.
- if(pending.recordDate?p.records!==true:s.days.has(today))return;
- const result=api(c,'notifications?c=push',{app_id:c.app,include_aliases:{onesignal_id:[c.user]},target_channel:'push',headings:{en:pending.title,ru:pending.title},contents:{en:pending.body,ru:pending.body},url:APP_URL,ttl:1800,idempotency_key:pending.id});
- if(result.id){if(pending.category)c.p.setProperty('LAST_MESSAGE_'+pending.category,pending.title);if(pending.recordDate)c.p.setProperty('LAST_RECORD_DATE',pending.recordDate);c.p.setProperty('LAST_SENT',today);c.p.deleteProperty('IDEMPOTENCY_'+today);c.p.deleteProperty(pendingKey);}
-
- }finally{lock.releaseLock();}}
+function daytimeMessage(s,today,lastFor=()=> '',lastRecordDate=''){
+ const record=recentRecordMessage({records:true},s,today,lastRecordDate,lastFor);
+ if(record)return record;
+ const n=s.days.size,targets=[];
+ const next=(levels,count)=>levels.find(x=>x>count);
+ const add=(levels,count,category,target,kg)=>{const threshold=next(levels,count);if(threshold!==undefined)targets.push({category,target,kg,remaining:threshold-count});};
+ add(LEVELS,n,'rank','Новый ранг');
+ add(ACHIEVEMENT_DAYS,n,'achievement','Достижение за тренировочные дни');
+ for(const [kg,days] of s.weights)add(MASTER,days.size,'master','Мастерство гири '+kg+' кг',kg);
+ targets.sort((a,b)=>a.remaining-b.remaining);
+ if(!targets.length)return null;
+ const t=targets[0],category=t.remaining===1?t.category:'progress';
+ const [title,body]=pickMessage(category,lastFor,t);
+ return {title,body,category};
+}
+function eveningMessage(s,today,lastFor=()=> ''){
+ if(s.days.has(today))return null;
+ const [title,body,category]=chooseMessage({recovery:true,humor:true},s,today,lastFor);
+ return {title,body,category};
+}
+function slotAt(clock){
+ const mins=x=>Number(x.slice(0,2))*60+Number(x.slice(3));
+ return Object.keys(SLOTS).find(slot=>{const delay=mins(clock)-mins(SLOTS[slot]);return delay>=0&&delay<=30;})||null;
+}
+function tick(){
+ const lock=LockService.getScriptLock();if(!lock.tryLock(1000))return;
+ try{
+  const c=cfg(),now=new Date(),today=dateKey(now),slot=slotAt(Utilities.formatDate(now,TZ,'HH:mm'));
+  if(!slot)return;
+  const sentKey='LAST_SENT_'+slot,pendingKey='PENDING_PUSH_'+slot+'_'+today,idKey='IDEMPOTENCY_'+slot+'_'+today;
+  // On the migration date, do not resend a message from the old single-slot scheduler.
+  if(c.p.getProperty(sentKey)===today||c.p.getProperty('LAST_SENT')===today||c.p.getProperty('PENDING_PUSH_'+today))return;
+  const user=api(c,'apps/'+encodeURIComponent(c.app)+'/users/by/onesignal_id/'+encodeURIComponent(c.user));
+  const raw=user.properties?.tags?.km_pulse;if(!raw)return;
+  let prefs;try{prefs=JSON.parse(raw);}catch{return;}
+  if(!prefs||prefs.enabled===false)return;
+  const s=snapshot(now);
+  if(slot==='evening'&&s.days.has(today))return;
+  const pendingRaw=c.p.getProperty(pendingKey);let pending=pendingRaw?JSON.parse(pendingRaw):null;
+  if(!pending){
+   const lastFor=category=>c.p.getProperty('LAST_MESSAGE_'+category)||'';
+   const msg=slot==='day'?daytimeMessage(s,today,lastFor,c.p.getProperty('LAST_RECORD_DATE')||''):eveningMessage(s,today,lastFor);
+   if(!msg)return;
+   const id=c.p.getProperty(idKey)||Utilities.getUuid();
+   pending={id,title:msg.title,body:msg.body,category:msg.category,recordDate:msg.date||''};
+   c.p.setProperty(pendingKey,JSON.stringify(pending));c.p.setProperty(idKey,id);
+  }
+  const result=api(c,'notifications?c=push',{app_id:c.app,include_aliases:{onesignal_id:[c.user]},target_channel:'push',headings:{en:pending.title,ru:pending.title},contents:{en:pending.body,ru:pending.body},url:APP_URL,ttl:1800,idempotency_key:pending.id});
+  if(result.id){
+   if(pending.category)c.p.setProperty('LAST_MESSAGE_'+pending.category,pending.title);
+   if(pending.recordDate)c.p.setProperty('LAST_RECORD_DATE',pending.recordDate);
+   c.p.setProperty(sentKey,today);c.p.deleteProperty(idKey);c.p.deleteProperty(pendingKey);
+  }
+ }finally{lock.releaseLock();}
+}
 function installTrigger(){cfg();for(const t of ScriptApp.getProjectTriggers())if(t.getHandlerFunction()==='tick')ScriptApp.deleteTrigger(t);ScriptApp.newTrigger('tick').timeBased().everyMinutes(5).create();}
 function testPush(){const c=cfg();const r=api(c,'notifications?c=push',{app_id:c.app,include_aliases:{onesignal_id:[c.user]},target_channel:'push',headings:{en:'MUTANT PULSE'},contents:{en:'Связь установлена. Чугун на связи!',ru:'Связь установлена. Чугун на связи!'},url:APP_URL,ttl:300,idempotency_key:Utilities.getUuid()});if(!r.id)throw Error('No subscribed device');}
 
