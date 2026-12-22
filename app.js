@@ -418,7 +418,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.8';
+const APP_VERSION='1.8.9';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !demo&&!window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
@@ -444,26 +444,18 @@ const DEMO_STEPS=[
  {tab:'record',title:'Запись тренировки',ms:6000},
  {tab:'home',title:'Тренировка записана · +100 XP',ms:7000,workout:true},
  {tab:'awards',title:'Зал славы · нажми любую ачивку для анимации',ms:9000},
- {tab:'awards',title:'Обычное достижение',ms:4000,award:1},
- {tab:'awards',title:'Редкое достижение',ms:4000,award:17},
- {tab:'awards',title:'Эпическое достижение',ms:5400,award:31},
- {tab:'awards',title:'Легендарное достижение',ms:8500,award:42},
- {tab:'awards',title:'Мифическое достижение',ms:9500,award:49},
- {tab:'awards',title:'Абсолютное достижение',ms:9500,award:50},
- {tab:'awards',title:'Секретное достижение · финальное послание',ms:18000,award:51},
  {tab:'arsenal',title:'Арсенал · мастерство гирь',ms:8000},
- {tab:'arsenal',title:'Эволюция арсенала',ms:5000,reward:'master'},
  {tab:'profile',title:'Глобальные ранги и престиж',ms:8000},
- {tab:'profile',title:'Обычный ранг',ms:4000,rank:1},
- {tab:'profile',title:'Редкий ранг',ms:4000,rank:4},
- {tab:'profile',title:'Эпический ранг',ms:5400,rank:7},
- {tab:'profile',title:'Легендарный ранг',ms:8500,rank:11},
- {tab:'profile',title:'Мифический ранг · Биктор Влуд',ms:9500,rank:14},
- {tab:'profile',title:'Абсолютный ранг · Гирьевой мутант',ms:9500,rank:15},
- {tab:'profile',title:'Глобальный престиж',ms:5000,reward:'prestige'},
  {tab:'analytics',title:'Аналитика · рекорды, активность, прогнозы',ms:10000},
  {tab:'appearance',title:'Оформление · Mutant Green',ms:5000,theme:'mutant'},
- {tab:'appearance',title:'Оформление · Mutant Light',ms:5000,theme:'mutant-light'}
+ {tab:'appearance',title:'Оформление · Mutant Light',ms:5000,theme:'mutant-light'},
+ // One sample per selected effect, after the entire product walkthrough.
+ {tab:'arsenal',title:'Обычная · мастерство гири',ms:4000,reward:'master',example:true},
+ {tab:'profile',title:'Редкая · новый ранг',ms:4000,rank:4,example:true},
+ {tab:'awards',title:'Легендарная · достижение',ms:8500,award:42,example:true},
+ {tab:'awards',title:'Мифическая · Биктор Влуд',ms:9500,award:49,example:true},
+ {tab:'awards',title:'Абсолютная · Гирьевой мутант',ms:9500,award:50,example:true},
+ {tab:'awards',title:'Секретная · финальное послание',ms:18000,award:51,example:true}
 ];
 function demoDataset(){
  const date='2027-07-18',sample=[];
@@ -486,13 +478,13 @@ function demoAward(id){
 function demoRewards(step){
  if(Number.isInteger(step.rank))return [{kind:'rank',rank:step.rank,name:NAMES[step.rank]}];
  if(step.award){const a=demoAward(step.award);return a?[a]:[];}
- if(step.reward==='master')return [{kind:'master',k:16,i:6,name:'16 кг · '+RN[6]}];
- if(step.reward==='prestige')return [{kind:'rank',prestige:3,name:'Престиж III'}];
+ if(step.reward==='master')return [{kind:'master',k:12,i:0,name:'12 кг · '+RN[0]}];
  return [];
 }
 function demoControls(){
- const step=DEMO_STEPS[demo.index];
- return '<div class="km-demo-caption"><strong>ДЕМО · '+(demo.index+1)+' / '+DEMO_STEPS.length+'</strong><span>'+esc(step.title)+'</span></div><div class="km-demo-actions"><button type="button" data-demo-action="prev" aria-label="Предыдущий экран" '+(demo.index===0?'disabled':'')+'>‹</button><button type="button" data-demo-action="pause">'+(demo.paused?'Автопоказ':'Пауза')+'</button><button type="button" data-demo-action="next" aria-label="Следующий экран">›</button><button type="button" data-demo-action="exit">Выйти</button></div>';
+ const step=DEMO_STEPS[demo.index],examples=DEMO_STEPS.filter(s=>s.example);
+ const heading=step.example?'ПРИМЕРЫ АНИМАЦИЙ · '+(examples.indexOf(step)+1)+' / '+examples.length:'ДЕМО · '+(demo.index+1)+' / '+DEMO_STEPS.length;
+ return '<div class="km-demo-caption"><strong>'+heading+'</strong><span>'+esc(step.title)+'</span></div><div class="km-demo-actions"><button type="button" data-demo-action="prev" aria-label="Предыдущий экран" '+(demo.index===0?'disabled':'')+'>‹</button><button type="button" data-demo-action="pause">'+(demo.paused?'Автопоказ':'Пауза')+'</button><button type="button" data-demo-action="next" aria-label="Следующий экран">›</button><button type="button" data-demo-action="exit">Выйти</button></div>';
 }
 function demoRefreshControls(){
  const b=document.querySelector('#km-demo-bar');if(b)b.innerHTML=demoControls();
@@ -566,7 +558,7 @@ document.addEventListener('click',e=>{
  if(action==='prev')return demoGo(demo.index-1);
  if(action==='pause'){demo.paused=!demo.paused;demoRefreshControls();demoSchedule();return;}
  if(b.dataset.awardDetail&&tab==='awards')return demoOpenAward(b.dataset.awardDetail);
- if(b.dataset.tab){const i=DEMO_STEPS.findIndex(s=>s.tab===b.dataset.tab&&!s.reward&&!s.award&&s.rank===undefined&&!s.workout);if(i>=0){demo.paused=true;demoGo(i);}return;}
+ if(b.dataset.tab){const i=DEMO_STEPS.findIndex(s=>s.tab===b.dataset.tab&&!s.reward&&!s.award&&s.rank===undefined&&!s.workout&&!s.example);if(i>=0){demo.paused=true;demoGo(i);}return;}
  if(tab==='record'&&b.type==='submit'){const selected=[...document.querySelectorAll('#add input[name="kg"]:checked')].map(e=>Number(e.value)).filter(validWeight);if(!selected.length)return;demo.workoutWeights=[...new Set(selected)];demo.paused=true;demoGo(2);}
 },true);
 document.addEventListener('submit',e=>{if(demo){e.preventDefault();e.stopImmediatePropagation();}},true);

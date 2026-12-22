@@ -14,14 +14,14 @@ function fixture(){
 test('demo uses synthetic data; exit restores the original history, theme and view',()=>{
  const {ctx}=fixture();const real=JSON.stringify(ctx.rows);
  ctx.startDemo();assert.ok(ctx.demo);assert.equal(ctx.tab,'home');assert.ok(ctx.stats().n>100);assert.equal(JSON.stringify(ctx.rows),real);
- ctx.demoGo(23);assert.equal(ctx.theme,'mutant-light');
+ ctx.demoGo(8);assert.equal(ctx.theme,'mutant-light');
  ctx.stopDemo();assert.equal(ctx.demo,null);assert.equal(ctx.tab,'pulse');assert.equal(ctx.month,'2026-12');assert.equal(ctx.activityOffset,2);assert.equal(ctx.theme,'mutant');assert.equal(JSON.stringify(ctx.rows),real);
 });
 test('demo has all tabs, actual award previews for all 51 cards and independent reward sequences',()=>{
  const {ctx,site}=fixture();ctx.startDemo();ctx.demoGo(2);assert.equal(site.dialogs.length,0);assert.match(ctx.demoWorkoutResult(ctx.stats()),/\+100 XP/);
  ctx.demoGo(3);assert.equal(ctx.tab,'awards');
  for(let i=1;i<=51;i++){ctx.demoOpenAward(i);const item=site.dialogs.at(-1).list[0];assert.equal(item.award[0].id,i);assert.equal(item.award[2],item.award[3]);ctx.demoClosePreview();}
- ctx.demoGo(11);assert.equal(ctx.tab,'arsenal');ctx.demoGo(13);assert.equal(ctx.tab,'profile');ctx.demoGo(21);assert.equal(ctx.tab,'analytics');ctx.demoGo(24);assert.equal(ctx.demo,null);
+ ctx.demoGo(4);assert.equal(ctx.tab,'arsenal');ctx.demoGo(5);assert.equal(ctx.tab,'profile');ctx.demoGo(6);assert.equal(ctx.tab,'analytics');ctx.demoGo(15);assert.equal(ctx.demo,null);
 });
 test('demo activation is blocked during an active write/sync and never persists demo progress',()=>{
  const {ctx}=fixture();ctx.busy=true;ctx.startDemo();assert.equal(ctx.demo,null);
@@ -40,4 +40,23 @@ test('demo workout updates synthetic history by exactly one day, even when repla
  assert.equal(after.rs.filter(r=>r.id==='demo-workout').length,2);assert.match(ctx.demoWorkoutResult(after),/\+100 XP/);
  ctx.demoGo(2);assert.equal(ctx.stats().n,after.n);ctx.demoGo(0);assert.equal(ctx.stats().n,before.n);
  ctx.demoGo(2);assert.equal(ctx.stats().n,after.n);ctx.stopDemo();assert.equal(JSON.stringify(ctx.rows),real);
+});
+
+test('automatic demo visits all pages first and then exactly six non-repeating animation examples',()=>{
+ const {ctx,site}=fixture();ctx.startDemo();
+ const views=['home','record','home','awards','arsenal','profile','analytics','appearance','appearance'];
+ for(let i=0;i<views.length;i++){
+  ctx.demoGo(i);assert.equal(ctx.tab,views[i]);assert.equal(site.dialogs.length,0);
+ }
+ assert.equal(ctx.theme,'mutant-light');
+ const order=[];
+ for(let i=9;i<15;i++){
+  ctx.demoGo(i);const d=site.dialogs.at(-1);assert.equal(d.list.length,1);assert.equal(d.gained,0);
+  const r=d.list[0];order.push(r.kind==='master'?'master:'+r.k+':'+r.i:r.kind==='rank'?'rank:'+r.rank:'award:'+r.award[0].id);
+  assert.match(ctx.demoControls(),new RegExp('ПРИМЕРЫ АНИМАЦИЙ · '+(i-8)+' / 6'));
+ }
+ assert.deepEqual(order,['master:12:0','rank:4','award:42','award:49','award:50','award:51']);
+ assert.equal(site.dialogs.length,6);
+ assert.equal(site.dialogs.at(-1).list[0].completion.days,527);
+ ctx.demoGo(15);assert.equal(ctx.demo,null);
 });
