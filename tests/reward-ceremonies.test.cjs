@@ -44,3 +44,13 @@ test('simultaneous ultimate rank and achievement play one ceremony without losin
  const combined=ctx.combineSpecialRewards([r,a]);assert.equal(combined.length,1);assert.equal(combined[0].pairedAward[0].id,50);
  const d=ctx.showUnlocks([r,a],1);assert.equal(opened.length,1);assert.match(d.nodes['.km-reward-content'].innerHTML,/Ранг и достижение получены/);
 });
+
+test('absolute scene includes cinematic portrait, fallback, fracture and shock; asset cached for offline',()=>{
+ const {ctx}=fixture(),html=ctx.rewardScene(award(50,5,'Гирьевой мутант'),0,0,1);
+ for(const s of ['km-ultimate-portrait','km-mutant-fallback','km-ultimate-door','km-ultimate-reactor','km-ultimate-shock','km-ultimate-debris'])assert.ok(html.includes(s));
+ assert.doesNotMatch(ctx.rewardScene(award(49,4,'Биктор Влуд'),0,0,1),/km-ultimate-portrait/);
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8'),sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
+ assert.match(css,/url\("ultimate-mutant-v185.png"\)/);
+ assert.match(sw,/'ultimate-mutant-v185.png'/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-ultimate-door[^}]+display:none!important/);
+});

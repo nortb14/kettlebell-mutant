@@ -194,9 +194,13 @@ function rewardSpecial(r){
  if(r.kind==='award')return r.award[0].id===49?'blood':r.award[0].id===50?'mutant':'';
  return r.kind==='rank'&&!r.prestige?(r.rank===14?'blood':r.rank===15?'mutant':''):'';
 }
-function superMutantGlyph(){
+function fallbackMutantGlyph(){
  const id='km-super-'+(++emblemSerial);
- return `<svg class="km-super-mutant" viewBox="0 0 220 230" aria-hidden="true"><defs><linearGradient id="${id}-armor" x2=".8" y2="1"><stop stop-color="#c7ff8a"/><stop offset=".42" stop-color="#65b94d"/><stop offset="1" stop-color="#173b29"/></linearGradient><linearGradient id="${id}-metal" x2=".8" y2="1"><stop stop-color="#8faa93"/><stop offset=".5" stop-color="#395746"/><stop offset="1" stop-color="#112019"/></linearGradient></defs><g class="km-super-body" stroke="#142a20" stroke-width="3" stroke-linejoin="round"><path d="M79 79 53 85 24 105 14 153 29 192 53 196 57 151 69 140 64 188 48 216 83 224 110 198 137 224 172 216 156 188 151 140 163 151 167 196 191 192 206 153 196 105 167 85 141 79Z" fill="url(#${id}-metal)"/><path d="M42 90 13 100 7 136 31 145 53 126 70 99ZM178 90 207 100 213 136 189 145 167 126 150 99Z" fill="url(#${id}-armor)"/><path d="M75 90 110 112 145 90 157 133 140 151 110 164 80 151 63 133Z" fill="url(#${id}-armor)"/><path d="M76 155 110 170 144 155 151 181 110 199 69 181Z" fill="url(#${id}-metal)"/><path d="M29 149 53 154 50 184 33 191 20 165ZM191 149 167 154 170 184 187 191 200 165Z" fill="url(#${id}-armor)"/><path d="M93 20 110 10 127 20 145 43 140 78 126 96 94 96 80 78 75 43Z" fill="url(#${id}-armor)"/><path d="M80 38 94 25 110 34 126 25 140 38 133 60 110 70 87 60Z" fill="#1b3828"/><path class="km-super-eyes" d="m84 45 19 10-5 5-16-8Zm52 0-19 10 5 5 16-8Z" fill="#d9ffad" stroke="none"/><path d="M99 75h22l-5 11h-12Z" fill="#183b29"/><path d="M89 121 110 132 131 121 110 145Z" fill="#ceff99" stroke="#254f34"/><path d="M51 196 68 184 90 199 79 214H54ZM169 196 152 184 130 199 141 214H166Z" fill="url(#${id}-armor)"/></g><g class="km-super-bolts" stroke="#c7ff8a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M24 38 12 65 26 60 15 84M196 38 208 65 194 60 205 84M43 210 30 218 44 218 37 228M177 210 190 218 176 218 183 228"/></g></svg>`;
+ return `<svg class="km-mutant-fallback" viewBox="0 0 220 230" aria-hidden="true"><defs><linearGradient id="${id}-armor" x2=".8" y2="1"><stop stop-color="#c7ff8a"/><stop offset=".42" stop-color="#65b94d"/><stop offset="1" stop-color="#173b29"/></linearGradient><linearGradient id="${id}-metal" x2=".8" y2="1"><stop stop-color="#8faa93"/><stop offset=".5" stop-color="#395746"/><stop offset="1" stop-color="#112019"/></linearGradient></defs><g class="km-super-body" stroke="#142a20" stroke-width="3" stroke-linejoin="round"><path d="M79 79 53 85 24 105 14 153 29 192 53 196 57 151 69 140 64 188 48 216 83 224 110 198 137 224 172 216 156 188 151 140 163 151 167 196 191 192 206 153 196 105 167 85 141 79Z" fill="url(#${id}-metal)"/><path d="M42 90 13 100 7 136 31 145 53 126 70 99ZM178 90 207 100 213 136 189 145 167 126 150 99Z" fill="url(#${id}-armor)"/><path d="M75 90 110 112 145 90 157 133 140 151 110 164 80 151 63 133Z" fill="url(#${id}-armor)"/><path d="M76 155 110 170 144 155 151 181 110 199 69 181Z" fill="url(#${id}-metal)"/><path d="M29 149 53 154 50 184 33 191 20 165ZM191 149 167 154 170 184 187 191 200 165Z" fill="url(#${id}-armor)"/><path d="M93 20 110 10 127 20 145 43 140 78 126 96 94 96 80 78 75 43Z" fill="url(#${id}-armor)"/><path d="M80 38 94 25 110 34 126 25 140 38 133 60 110 70 87 60Z" fill="#1b3828"/><path class="km-super-eyes" d="m84 45 19 10-5 5-16-8Zm52 0-19 10 5 5 16-8Z" fill="#d9ffad" stroke="none"/><path d="M99 75h22l-5 11h-12Z" fill="#183b29"/><path d="M89 121 110 132 131 121 110 145Z" fill="#ceff99" stroke="#254f34"/><path d="M51 196 68 184 90 199 79 214H54ZM169 196 152 184 130 199 141 214H166Z" fill="url(#${id}-armor)"/></g><g class="km-super-bolts" stroke="#c7ff8a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M24 38 12 65 26 60 15 84M196 38 208 65 194 60 205 84M43 210 30 218 44 218 37 228M177 210 190 218 176 218 183 228"/></g></svg>`;
+}
+function superMutantGlyph(){
+ const debris=Array.from({length:18},(_,i)=>`<i style="--x:${8+(i*37)%85}%;--y:${16+(i*23)%73}%;--dx:${(i%2?1:-1)*(35+i%5*15)}px;--dy:${-80-i%6*18}px;--spin:${i%2?90:-120}deg;--d:${(i%6)*.055}s"></i>`).join('');
+ return `<div class="km-super-mutant" aria-hidden="true">${fallbackMutantGlyph()}<div class="km-ultimate-portrait"></div><div class="km-ultimate-door left"></div><div class="km-ultimate-door right"></div><div class="km-ultimate-reactor"></div><div class="km-ultimate-shock"></div><div class="km-ultimate-debris">${debris}</div><div class="km-ultimate-haze"></div></div>`;
 }
 function rewardEffects(tier,special){
  const count={common:0,rare:6,epic:10,legendary:14,mythic:12,absolute:16}[tier]||0;
@@ -395,7 +399,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.4';
+const APP_VERSION='1.8.5';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !demo&&!window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
@@ -426,7 +430,7 @@ const DEMO_STEPS=[
  {tab:'awards',title:'Эпическое достижение',ms:4000,award:31},
  {tab:'awards',title:'Легендарное достижение',ms:4000,award:42},
  {tab:'awards',title:'Мифическое достижение',ms:6500,award:49},
- {tab:'awards',title:'Абсолютное достижение',ms:7000,award:50},
+ {tab:'awards',title:'Абсолютное достижение',ms:9500,award:50},
  {tab:'awards',title:'Секретное достижение · финальное послание',ms:18000,award:51},
  {tab:'arsenal',title:'Арсенал · мастерство гирь',ms:8000},
  {tab:'arsenal',title:'Эволюция арсенала',ms:5000,reward:'master'},
@@ -436,7 +440,7 @@ const DEMO_STEPS=[
  {tab:'profile',title:'Эпический ранг',ms:4500,rank:7},
  {tab:'profile',title:'Легендарный ранг',ms:5000,rank:11},
  {tab:'profile',title:'Мифический ранг · Биктор Влуд',ms:6000,rank:14},
- {tab:'profile',title:'Абсолютный ранг · Гирьевой мутант',ms:6500,rank:15},
+ {tab:'profile',title:'Абсолютный ранг · Гирьевой мутант',ms:9500,rank:15},
  {tab:'profile',title:'Глобальный престиж',ms:5000,reward:'prestige'},
  {tab:'analytics',title:'Аналитика · рекорды, активность, прогнозы',ms:10000},
  {tab:'appearance',title:'Оформление · Mutant Green',ms:5000,theme:'mutant'},
