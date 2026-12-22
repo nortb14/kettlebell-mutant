@@ -1,0 +1,46 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+const seg=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
+function fixture(){
+ const opened=[],closed=[],finales=[];
+ const document={body:{append(){}},createElement(){
+  const nodes={'.km-reward-content':{innerHTML:'',insertAdjacentHTML(_,html){this.innerHTML+=html;}},'[data-reward-next]':{},'[data-reward-skip]':{}};
+  const d={dataset:{},nodes,querySelector:k=>nodes[k],addEventListener(k,fn){this[k]=fn},showModal(){opened.push(this)},close(){closed.push(this);this.closeHandler?.()},remove(){this.removed=true}};
+  d.addEventListener=(k,fn)=>{if(k==='close')d.closeHandler=fn;};return d;
+ }};
+ const ctx=vm.createContext({document,demo:null,FINALE_ID:51,emblemSerial:0,MASTER_COLORS:['#0','#1','#2','#3','#4','#5','#6','#7','#8','#9','#10','#11'],PC:['#91ce5c','#60a5fa','#b388ff','#ffb84d','#ff657d'],RARITIES:[['','Обычная','#9ca3af'],['','Редкая','#60a5fa'],['','Эпическая','#b388ff'],['','Легендарная','#ffb84d'],['','Мифическая','#ff657d'],['','Абсолютная','#91ce5c'],['','Секретная','#b9cce9']],esc:x=>String(x),mutantEmblem:()=>'<path/>',rankEmblem:()=>'<svg/>',prestigeEmblem:()=>'<svg/>',arsenalGlyph:()=>'<svg/>',showFinale:c=>{finales.push(c);return {finale:true}},stats:()=>({}),finaleCompletion:()=>({days:500})});
+ vm.runInContext(seg('const REWARD_TIERS=','function loadGIS()'),ctx);
+ return {ctx,opened,closed,finales};
+}
+const award=(id,group,name='Тест')=>({kind:'award',name,award:[{id,group,flavor:'Текст'},name,1,1,'']});
+test('awards and ranks escalate in six distinct tiers; special motifs only for final milestones',()=>{
+ const {ctx}=fixture(),tiers=['common','rare','epic','legendary','mythic','absolute'];
+ for(let i=0;i<6;i++)assert.equal(ctx.rewardTier(award(i+1,i)),tiers[i]);
+ for(const [i,t] of [[1,'common'],[4,'rare'],[7,'epic'],[11,'legendary'],[14,'mythic'],[15,'absolute']])assert.equal(ctx.rewardTier({kind:'rank',rank:i}),t);
+ assert.equal(ctx.rewardSpecial(award(49,4)),'blood');assert.equal(ctx.rewardSpecial(award(50,5)),'mutant');
+ assert.equal(ctx.rewardSpecial({kind:'rank',rank:14}),'blood');assert.equal(ctx.rewardSpecial({kind:'rank',rank:15}),'mutant');
+ assert.equal(ctx.rewardSpecial({kind:'rank',prestige:5}),'');
+ assert.match(ctx.rewardScene(award(49,4,'Биктор Влуд'),1,0,1),/km-reward-blood/);
+ assert.match(ctx.rewardScene(award(50,5,'Гирьевой мутант'),0,0,1),/km-super-mutant/);
+ assert.doesNotMatch(ctx.rewardScene(award(1,0),0,0,1),/km-reward-blood|km-super-mutant/);
+});
+test('a multi-reward event has one dialog and one XP count, then the secret finale',()=>{
+ const {ctx,opened,finales}=fixture(),list=[{kind:'rank',rank:1,name:'Ранг'},award(1,0),{...award(51,6),completion:{days:527}}];
+ const d=ctx.showUnlocks(list,1),next=d.nodes['[data-reward-next]'],content=d.nodes['.km-reward-content'];
+ assert.equal(opened.length,1);assert.match(content.innerHTML,/\+100 XP/);assert.match(content.innerHTML,/Награда 1 из 2/);
+ next.onclick();assert.equal(opened.length,1);assert.doesNotMatch(content.innerHTML,/\+100 XP/);assert.match(content.innerHTML,/Награда 2 из 2/);assert.equal(next.textContent,'К финальному посланию');
+ next.onclick();assert.equal(finales.length,1);assert.equal(finales[0].days,527);
+});
+test('absolute rank retains its mutant emblem; reduced motion and special ceremonies are defined',()=>{
+ assert.match(source,/i===LEVELS.length-1\?MUTANT_ART\[49\]/);
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8');
+ for(const s of ['km-reward-wave','km-reward-rays','km-blood-drop','km-mutant-reveal'])assert.ok(css.includes('@keyframes '+s));
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});
+
+test('simultaneous ultimate rank and achievement play one ceremony without losing the award label',()=>{
+ const {ctx,opened}=fixture(),a=award(50,5,'Гирьевой мутант'),r={kind:'rank',rank:15,name:'Гирьевой мутант'};
+ const combined=ctx.combineSpecialRewards([r,a]);assert.equal(combined.length,1);assert.equal(combined[0].pairedAward[0].id,50);
+ const d=ctx.showUnlocks([r,a],1);assert.equal(opened.length,1);assert.match(d.nodes['.km-reward-content'].innerHTML,/Ранг и достижение получены/);
+});

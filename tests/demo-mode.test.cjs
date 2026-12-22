@@ -14,14 +14,14 @@ function fixture(){
 test('demo uses synthetic data; exit restores the original history, theme and view',()=>{
  const {ctx}=fixture();const real=JSON.stringify(ctx.rows);
  ctx.startDemo();assert.ok(ctx.demo);assert.equal(ctx.tab,'home');assert.ok(ctx.stats().n>100);assert.equal(JSON.stringify(ctx.rows),real);
- ctx.demoGo(17);assert.equal(ctx.theme,'mutant-light');
+ ctx.demoGo(23);assert.equal(ctx.theme,'mutant-light');
  ctx.stopDemo();assert.equal(ctx.demo,null);assert.equal(ctx.tab,'pulse');assert.equal(ctx.month,'2026-12');assert.equal(ctx.activityOffset,2);assert.equal(ctx.theme,'mutant');assert.equal(JSON.stringify(ctx.rows),real);
 });
 test('demo has all tabs, actual award previews for all 51 cards and independent reward sequences',()=>{
  const {ctx,site}=fixture();ctx.startDemo();ctx.demoGo(2);assert.equal(site.dialogs.at(-1).gained,1);assert.equal(site.dialogs.at(-1).list.length,3);
  ctx.demoGo(3);assert.equal(ctx.tab,'awards');
  for(let i=1;i<=51;i++){ctx.demoOpenAward(i);const item=site.dialogs.at(-1).list[0];assert.equal(item.award[0].id,i);assert.equal(item.award[2],item.award[3]);ctx.demoClosePreview();}
- ctx.demoGo(11);assert.equal(ctx.tab,'arsenal');ctx.demoGo(13);assert.equal(ctx.tab,'profile');ctx.demoGo(15);assert.equal(ctx.tab,'analytics');ctx.demoGo(18);assert.equal(ctx.demo,null);
+ ctx.demoGo(11);assert.equal(ctx.tab,'arsenal');ctx.demoGo(13);assert.equal(ctx.tab,'profile');ctx.demoGo(21);assert.equal(ctx.tab,'analytics');ctx.demoGo(24);assert.equal(ctx.demo,null);
 });
 test('demo activation is blocked during an active write/sync and never persists demo progress',()=>{
  const {ctx}=fixture();ctx.busy=true;ctx.startDemo();assert.equal(ctx.demo,null);

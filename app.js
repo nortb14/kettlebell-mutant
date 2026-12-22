@@ -40,7 +40,7 @@ function mutantEmblem(m,secret){if(secret)return '<text x="70" y="108" text-anch
 
 const RANK_ART=["<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M42 39 70 23 98 39 104 83 90 111 50 111 36 83Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M44 62 70 56 96 62 91 76 49 76Z\" fill=\"#192c20\"/><path d=\"M49 65H91\" stroke=\"#b6ee86\" stroke-width=\"3\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M31 42 70 14 109 42 115 79 95 114 70 126 45 114 25 79Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M44 62 70 56 96 62 91 76 49 76Z\" fill=\"#192c20\"/><path d=\"M49 65H91\" stroke=\"#b6ee86\" stroke-width=\"3\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M27 51 39 22 70 12 101 22 113 51 104 97 70 124 36 97Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M17 32 42 45 70 16 98 45 123 32 112 90 93 118 47 118 28 90Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M14 60 35 33 49 37 70 10 91 37 105 33 126 60 113 99 70 132 27 99Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 28 42 41 70 9 98 41 128 28 118 73 104 105 70 132 36 105 22 73Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M12 12 40 33 51 23 70 8 89 23 100 33 128 12 116 69 102 111 70 132 38 111 24 69Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M10 45 24 14 49 34 70 8 91 34 116 14 130 45 118 88 95 119 70 134 45 119 22 88Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M6 19 39 29 55 15 70 5 85 15 101 29 134 19 124 64 108 105 70 135 32 105 16 64Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M9 29 27 7 47 36 70 3 93 36 113 7 131 29 117 87 101 113 70 134 39 113 23 87Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M5 49 21 9 43 26 70 3 97 26 119 9 135 49 121 91 103 116 70 136 37 116 19 91Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/><path d=\"M70 12 78 38 70 49 62 38Z\" fill=\"url(#l)\"/><path d=\"M23 83 35 90 42 111 31 104ZM117 83 105 90 98 111 109 104Z\" fill=\"url(#l)\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M5 15 30 25 46 8 70 1 94 8 110 25 135 15 127 66 109 108 70 136 31 108 13 66Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/><path d=\"M70 12 78 38 70 49 62 38Z\" fill=\"url(#l)\"/><path d=\"M23 83 35 90 42 111 31 104ZM117 83 105 90 98 111 109 104Z\" fill=\"url(#l)\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 34 19 4 43 25 58 7 70 1 82 7 97 25 121 4 137 34 123 91 103 120 70 137 37 120 17 91Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/><path d=\"M70 12 78 38 70 49 62 38Z\" fill=\"url(#l)\"/><path d=\"M23 83 35 90 42 111 31 104ZM117 83 105 90 98 111 109 104Z\" fill=\"url(#l)\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M2 13 28 19 44 2 58 20 70 0 82 20 96 2 112 19 138 13 128 69 111 108 70 138 29 108 12 69Z\" fill=\"url(#m)\"/><path d=\"M70 29 99 45 106 76 91 99 70 117 49 99 34 76 41 45Z\" fill=\"url(#g)\"/><path d=\"M41 45 70 29 99 45 70 53Z\" fill=\"url(#l)\"/><path d=\"M34 76 49 99 70 117 70 91 91 99 106 76 70 87Z\" fill=\"url(#d)\"/><path d=\"M42 59 66 67 59 78 43 71ZM98 59 74 67 81 78 97 71Z\" fill=\"#172b20\"/><path d=\"M47 64 60 69 55 72ZM93 64 80 69 85 72Z\" fill=\"#d5ffa0\"/><path d=\"M48 91 70 83 92 91 85 100 55 100Z\" fill=\"#192c20\"/><path d=\"M58 91 70 88 82 91\" stroke=\"#a2dc70\"/><path d=\"M22 44 39 53 32 80 19 70ZM118 44 101 53 108 80 121 70Z\" fill=\"url(#g)\"/><path d=\"M24 49 30 56M116 49 110 56\" stroke=\"#c5f58a\"/><path d=\"M70 12 78 38 70 49 62 38Z\" fill=\"url(#l)\"/><path d=\"M23 83 35 90 42 111 31 104ZM117 83 105 90 98 111 109 104Z\" fill=\"url(#l)\"/></g>", "<g stroke=\"#203628\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M7 28 39 47 49 26 70 3 91 26 101 47 133 28 119 88 108 110 32 110 21 88Z\" fill=\"url(#m)\"/><path d=\"M7 28 39 47 70 3 101 47 133 28 119 88 70 77 21 88Z\" fill=\"url(#g)\"/><path d=\"M70 3 55 59 70 79 85 59Z\" fill=\"url(#l)\"/><path d=\"M21 88 70 77 119 88 108 110 70 103 32 110Z\" fill=\"url(#d)\"/><path d=\"M32 113H108L102 127H38Z\" fill=\"url(#g)\"/><path d=\"M70 48 86 66 70 84 54 66Z\" fill=\"#172b20\"/><path d=\"M70 54 80 66 70 78 60 66Z\" fill=\"url(#l)\"/></g>"];
 function rankArt(body){const prefix='rk'+(++emblemSerial)+'-';return (MUTANT_DEFS+'<circle cx="70" cy="70" r="68" fill="url(#h)"/>'+body).replace(/id="([gmldh])"/g,(_,k)=>'id="'+prefix+k+'"').replace(/url\(#([gmldh])\)/g,(_,k)=>'url(#'+prefix+k+')');}
-function rankEmblem(i,cls=''){return `<svg class="rank-emblem ${cls}" viewBox="0 0 140 140" aria-hidden="true">${rankArt(i===LEVELS.length-1?MUTANT_ART[50]:RANK_ART[i])}</svg>`;}
+function rankEmblem(i,cls=''){return `<svg class="rank-emblem ${cls}" viewBox="0 0 140 140" aria-hidden="true">${rankArt(i===LEVELS.length-1?MUTANT_ART[49]:RANK_ART[i])}</svg>`;}
 function prestigeEmblem(i,locked){const a=i-1;const art=`<g stroke="#172c20" stroke-width="2" stroke-linejoin="round">${a>=3?'<path d="M37 48 7 28 16 93 37 120 62 130 45 87ZM123 48 153 28 144 93 123 120 98 130 115 87Z" fill="url(#m)"/>':''}<path d="M80 10 119 31 137 77 115 119 80 151 45 119 23 77 41 31Z" fill="url(#m)"/>${a>=1?'<path d="M41 31 15 7 22 53 34 71 48 47ZM119 31 145 7 138 53 126 71 112 47Z" fill="url(#g)"/>':''}<path d="M80 18 111 39 124 78 102 111 80 136 58 111 36 78 49 39Z" fill="url(#g)"/><path d="M80 18 60 51 80 66 100 51Z" fill="#c1ed94"/><path d="M49 39 60 51 42 73 36 78ZM111 39 100 51 118 73 124 78Z" fill="#578f43"/><path d="M46 59 75 70 66 85 40 73ZM114 59 85 70 94 85 120 73Z" fill="#13281c"/><path d="m47 66 22 8-7 5-18-8Zm66 0-22 8 7 5 18-8Z" fill="#d2ffa2"/><path d="M73 80 80 68 87 80 80 89Z" fill="#345638"/><path d="M58 98 80 91 102 98 95 114 80 126 65 114Z" fill="#25432c"/><path d="M39 86 55 96 58 111M121 86 105 96 102 111" fill="none" stroke="#b1e580" stroke-width="3"/>${a>=2?'<path d="M60 26 80 1 100 26 80 48Z" fill="url(#m)"/><path d="M80 14 90 28 80 43 70 28Z" fill="#dcffae"/>':''}${a>=4?'<path d="M37 36 21 0 53 18 80 0 107 18 139 0 123 36 104 26 80 39 56 26Z" fill="url(#g)"/><path d="M80 6 88 21 80 31 72 21Z" fill="#eaffc4"/>':''}</g><text x="80" y="113" font-size="18" font-weight="900" fill="#d9ffb5" text-anchor="middle">${ROMAN[a]}</text>`;return `<svg class="rank-emblem ${locked?'rank-locked':''}" viewBox="0 0 160 160" aria-hidden="true">${rankArt(art)}</svg>`;}
 
 function rankHall(s){const card=(glyph,title,kicker,v,active,done,final=false,color="#9ca3af")=>{const pct=v===0?100:Math.min(100,s.n/v*100);return `<article style="--rank-rarity:${color}" class="rank-card ${active?'rank-current':''} ${!done?'rank-future':''} ${final?'rank-final':''}">${glyph}<div class="rank-detail"><span class="rank-kicker">${kicker}</span><div class="rank-heading"><h3>${title}</h3>${done?`<span class="rank-status">${active?'Текущий':'✓ Получено'}</span>`:''}</div><div class="rank-progress-label"><small>${Math.min(s.n,v)} / ${v} дн.</small><small>${pct.toFixed(1)}%</small></div>${bar(v===0?1:s.n,v===0?1:v)}<small class="rank-xp">${fmt(v*100)} XP</small></div></article>`};return `<section class="rank-hall"><h2>Глобальные ранги</h2><div class="rank-grid">${LEVELS.map((v,i)=>card(rankEmblem(i,i>s.level?'rank-locked':''),NAMES[i],'УРОВЕНЬ '+String(i+1).padStart(2,'0')+' · '+RARITY[i<4?0:i<7?1:i<10?2:i<14?3:4].toUpperCase(),v,i===s.level&&s.n<PRESTIGE[0],i<=s.level,i>=14,['#9ca3af',...PC.slice(1)][i<4?0:i<7?1:i<10?2:i<14?3:4])).join('')}</div></section><section class="rank-hall"><h2>Престиж</h2><div class="rank-grid">${PRESTIGE.map((v,i)=>card(prestigeEmblem(i+1,s.n<v),'Престиж '+ROMAN[i],RARITY[i].toUpperCase(),v,s.n>=v&&s.n<(PRESTIGE[i+1]??Infinity),s.n>=v,i===4,PC[i])).join('')}</div></section>`;}
@@ -181,22 +181,75 @@ function mutationRewards(before,after){
  }
  return list;
 }
+
+const REWARD_TIERS=['common','rare','epic','legendary','mythic','absolute'];
+function rewardTier(r){
+ let index=0;
+ if(r.kind==='award')index=Math.min(5,r.award[0].group);
+ else if(r.kind==='rank')index=r.prestige?Math.min(4,r.prestige-1):r.rank===15?5:r.rank===14?4:r.rank>=10?3:r.rank>=7?2:r.rank>=4?1:0;
+ else index=r.i>=10?5:r.i>=9?4:r.i>=6?3:r.i>=4?2:r.i>=2?1:0;
+ return REWARD_TIERS[index]||'common';
+}
+function rewardSpecial(r){
+ if(r.kind==='award')return r.award[0].id===49?'blood':r.award[0].id===50?'mutant':'';
+ return r.kind==='rank'&&!r.prestige?(r.rank===14?'blood':r.rank===15?'mutant':''):'';
+}
+function superMutantGlyph(){
+ const id='km-super-'+(++emblemSerial);
+ return `<svg class="km-super-mutant" viewBox="0 0 220 230" aria-hidden="true"><defs><linearGradient id="${id}-armor" x2=".8" y2="1"><stop stop-color="#c7ff8a"/><stop offset=".42" stop-color="#65b94d"/><stop offset="1" stop-color="#173b29"/></linearGradient><linearGradient id="${id}-metal" x2=".8" y2="1"><stop stop-color="#8faa93"/><stop offset=".5" stop-color="#395746"/><stop offset="1" stop-color="#112019"/></linearGradient></defs><g class="km-super-body" stroke="#142a20" stroke-width="3" stroke-linejoin="round"><path d="M79 79 53 85 24 105 14 153 29 192 53 196 57 151 69 140 64 188 48 216 83 224 110 198 137 224 172 216 156 188 151 140 163 151 167 196 191 192 206 153 196 105 167 85 141 79Z" fill="url(#${id}-metal)"/><path d="M42 90 13 100 7 136 31 145 53 126 70 99ZM178 90 207 100 213 136 189 145 167 126 150 99Z" fill="url(#${id}-armor)"/><path d="M75 90 110 112 145 90 157 133 140 151 110 164 80 151 63 133Z" fill="url(#${id}-armor)"/><path d="M76 155 110 170 144 155 151 181 110 199 69 181Z" fill="url(#${id}-metal)"/><path d="M29 149 53 154 50 184 33 191 20 165ZM191 149 167 154 170 184 187 191 200 165Z" fill="url(#${id}-armor)"/><path d="M93 20 110 10 127 20 145 43 140 78 126 96 94 96 80 78 75 43Z" fill="url(#${id}-armor)"/><path d="M80 38 94 25 110 34 126 25 140 38 133 60 110 70 87 60Z" fill="#1b3828"/><path class="km-super-eyes" d="m84 45 19 10-5 5-16-8Zm52 0-19 10 5 5 16-8Z" fill="#d9ffad" stroke="none"/><path d="M99 75h22l-5 11h-12Z" fill="#183b29"/><path d="M89 121 110 132 131 121 110 145Z" fill="#ceff99" stroke="#254f34"/><path d="M51 196 68 184 90 199 79 214H54ZM169 196 152 184 130 199 141 214H166Z" fill="url(#${id}-armor)"/></g><g class="km-super-bolts" stroke="#c7ff8a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M24 38 12 65 26 60 15 84M196 38 208 65 194 60 205 84M43 210 30 218 44 218 37 228M177 210 190 218 176 218 183 228"/></g></svg>`;
+}
+function rewardEffects(tier,special){
+ const count={common:0,rare:6,epic:10,legendary:14,mythic:12,absolute:16}[tier]||0;
+ const sparks=Array.from({length:count},(_,i)=>`<i style="--a:${i*360/count}deg;--delay:${(i%5)*.09}s;--dist:${68+(i%3)*14}px"></i>`).join('');
+ const drops=special==='blood'?Array.from({length:9},(_,i)=>`<b style="--x:${10+i*10}%;--drop-delay:${i*.11}s;--drop-size:${7+(i%3)*4}px"></b>`).join(''):'';
+ return `<div class="km-reward-fx" aria-hidden="true"><div class="km-reward-halo"></div><div class="km-reward-ring ring-one"></div><div class="km-reward-ring ring-two"></div><div class="km-reward-rays"></div><div class="km-reward-sparks">${sparks}</div>${drops?'<div class="km-reward-blood">'+drops+'</div>':''}</div>`;
+}
+function combineSpecialRewards(list){
+ const paired=new Set(),result=[];
+ for(const r of list){
+  if(r.kind!=='rank'||!rewardSpecial(r))continue;
+  const match=list.find(a=>a.kind==='award'&&a.name===r.name&&rewardSpecial(a)===rewardSpecial(r));
+  if(match)paired.add(match);
+ }
+ for(const r of list){
+  if(paired.has(r))continue;
+  const match=r.kind==='rank'&&rewardSpecial(r)?[...paired].find(a=>a.name===r.name):null;
+  result.push(match?{...r,pairedAward:match.award}:r);
+ }
+ return result;
+}
+function rewardScene(r,gained,index,total){
+ const tier=rewardTier(r),special=rewardSpecial(r),tierIndex=REWARD_TIERS.indexOf(tier);
+ const color=r.kind==='master'?MASTER_COLORS[r.i+1]:r.kind==='rank'&&r.prestige?PC[r.prestige-1]:RARITIES[tierIndex][2];
+ const type=r.pairedAward?'Ранг и достижение получены':r.kind==='award'?'Достижение получено':r.kind==='master'?'Мастерство повышено':r.prestige?'Новый престиж':'Новый ранг';
+ const label=r.kind==='award'?RARITIES[r.award[0].group][1]:r.kind==='master'?'Мастерство':r.prestige?'Престиж':RARITIES[tierIndex][1]+' награда';
+ const art=r.kind==='award'?`<svg class="km-reward-emblem" viewBox="0 0 140 140" aria-hidden="true">${mutantEmblem(r.award[0],false)}</svg>`:r.kind==='master'?arsenalGlyph(r.k,r.i):r.prestige?prestigeEmblem(r.prestige,false):rankEmblem(r.rank);
+ const caption=r.pairedAward?r.pairedAward[0].flavor:r.kind==='award'?r.award[0].flavor:r.kind==='master'?'Твой арсенал эволюционирует.':r.prestige?'Следующая ступень эволюции.':'Новая стадия мутации.';
+ const specialLine=special==='blood'?'ЛЕГЕНДА ПРОБУДИЛАСЬ':special==='mutant'?'АБСОЛЮТНАЯ МУТАЦИЯ':'';
+ return `<section class="km-reward-scene reward-${tier} ${special?'reward-'+special:''}" style="--reward-color:${color}"><div class="km-reward-kicker">${esc(type)} · ${esc(label)}</div><div class="km-reward-stage">${rewardEffects(tier,special)}<div class="km-reward-art">${special==='mutant'?superMutantGlyph():art}</div></div>${specialLine?`<div class="km-reward-special">${specialLine}</div>`:''}<h2>${esc(r.name)}</h2><p class="km-reward-flavor">${esc(caption)}</p>${gained>0&&index===0?`<div class="km-reward-xp">+${gained*100} XP</div>`:''}${total>1?`<small class="km-reward-counter">Награда ${index+1} из ${total}</small>`:''}</section>`;
+}
 function showUnlocks(list,gained=0){
  if(!list.length)return;
  const finale=list.find(r=>r.kind==='award'&&r.award[0].id===FINALE_ID);
  if(finale){list=list.filter(r=>r!==finale);if(!list.length)return showFinale(finale.completion??finaleCompletion(stats()));}
- const dialog=document.createElement('dialog');dialog.className='km-mutation';
- const rank=list.find(r=>r.kind==='rank');
- const glyph=rank?(rank.prestige?prestigeEmblem(rank.prestige,false):rankEmblem(rank.rank)):null;
- const rows=list.filter(r=>r.kind!=='rank').map(r=>{
-  const art=r.kind==='award'?`<svg viewBox="0 0 140 140" aria-hidden="true">${mutantEmblem(r.award[0],false)}</svg>`:arsenalGlyph(r.k,r.i);
-  const label=r.kind==='award'?'Достижение получено':'Мастерство повышено';
-  return `<div class="km-loot-row"><span>${art}</span><div><strong>${esc(r.name)}</strong><small>${label}</small></div></div>`;
- }).join('');
- dialog.innerHTML=`<div class="km-mutation-kicker">МУТАЦИЯ ЗАВЕРШЕНА</div>${rank?`<div class="km-mutation-hero">${glyph}<small>Новый ранг</small><h2>${esc(rank.name)}</h2></div>`:'<h2>Новые награды</h2>'}${gained>0?`<div class="km-mutation-xp">+${gained*100} XP</div>`:''}<div class="km-loot">${rows}</div><button class="primary" type="button">Продолжить мутацию</button>`;
- dialog.querySelector('button').onclick=()=>dialog.close();
+ list=combineSpecialRewards(list);
+ const dialog=document.createElement('dialog');dialog.className='km-mutation km-reward-dialog';
+ dialog.innerHTML='<div class="km-reward-content" aria-live="polite"></div><button class="primary" type="button" data-reward-next>Дальше</button><button class="km-reward-skip" type="button" data-reward-skip hidden>Пропустить остальные</button>';
+ const content=dialog.querySelector('.km-reward-content'),next=dialog.querySelector('[data-reward-next]'),skip=dialog.querySelector('[data-reward-skip]');
+ let index=0;
+ function paint(){
+  const r=list[index],tier=rewardTier(r),special=rewardSpecial(r);dialog.dataset.rarity=tier;dialog.dataset.special=special;
+  content.innerHTML=rewardScene(r,gained,index,list.length);
+  // Readable combined summary for the automatic tour, without nested dialogs.
+  if(demo&&list.length>1)content.insertAdjacentHTML('beforeend','<small class="km-reward-demo-loot">Также: '+list.slice(1).map(x=>esc(x.name)).join(' · ')+'</small>');
+  next.textContent=index<list.length-1?'Следующая награда':finale?'К финальному посланию':'Продолжить мутацию';
+  skip.hidden=Boolean(demo)||index>=list.length-1;skip.textContent=finale?'К финальному посланию':'Пропустить остальные';
+  dialog.scrollTop=0;
+ }
+ next.onclick=()=>{if(index+1<list.length){index++;paint();}else dialog.close();};
+ skip.onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>{dialog.remove();if(finale&&!demo)showFinale(finale.completion??finaleCompletion(stats()));},{once:true});
- document.body.append(dialog);dialog.showModal();return dialog;
+ paint();document.body.append(dialog);dialog.showModal();return dialog;
 }
 function loadGIS(){if(window.google?.accounts?.oauth2)return Promise.resolve();if(!gisPromise)gisPromise=new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=resolve;s.onerror=()=>{gisPromise=null;s.remove();reject(Error('Не удалось загрузить Google OAuth'));};document.head.append(s)});return gisPromise;}
 function validToken(){return accessToken&&Date.now()<expiresAt-30000;}
@@ -342,7 +395,7 @@ let result=[],page='';do{let p=new URLSearchParams({timeMin:START+'T00:00:00+03:
 render();setSyncUI();
 // Smart Update: keep OAuth tokens in memory; no background authorization popups.
 loadGIS().catch(()=>{});
-const APP_VERSION='1.8.3';
+const APP_VERSION='1.8.4';
 let workerRegistration=null,workerCheck=null,updatePending=false,reloading=false,foregroundAt=0,foregroundPending=false,foregroundRunning=false;
 function safeToReload(){return !demo&&!window.MutantPulse?.isBusy()&&!busy&&tab!=='record'&&!document.querySelector('dialog[open]')&&document.visibilityState==='visible';}
 function applyPendingUpdate(){if(!updatePending||reloading||!safeToReload())return false;reloading=true;notify('Обновление ядра мутации…');try{sessionStorage.setItem('km.updated','1');}catch{}const url=new URL(location.href);url.searchParams.set('km-update',String(Date.now()));location.replace(url.href);return true;}
@@ -372,12 +425,18 @@ const DEMO_STEPS=[
  {tab:'awards',title:'Редкое достижение',ms:4000,award:17},
  {tab:'awards',title:'Эпическое достижение',ms:4000,award:31},
  {tab:'awards',title:'Легендарное достижение',ms:4000,award:42},
- {tab:'awards',title:'Мифическое достижение',ms:4000,award:49},
- {tab:'awards',title:'Абсолютное достижение',ms:5000,award:50},
+ {tab:'awards',title:'Мифическое достижение',ms:6500,award:49},
+ {tab:'awards',title:'Абсолютное достижение',ms:7000,award:50},
  {tab:'awards',title:'Секретное достижение · финальное послание',ms:18000,award:51},
  {tab:'arsenal',title:'Арсенал · мастерство гирь',ms:8000},
  {tab:'arsenal',title:'Эволюция арсенала',ms:5000,reward:'master'},
  {tab:'profile',title:'Глобальные ранги и престиж',ms:8000},
+ {tab:'profile',title:'Обычный ранг',ms:4000,rank:1},
+ {tab:'profile',title:'Редкий ранг',ms:4000,rank:4},
+ {tab:'profile',title:'Эпический ранг',ms:4500,rank:7},
+ {tab:'profile',title:'Легендарный ранг',ms:5000,rank:11},
+ {tab:'profile',title:'Мифический ранг · Биктор Влуд',ms:6000,rank:14},
+ {tab:'profile',title:'Абсолютный ранг · Гирьевой мутант',ms:6500,rank:15},
  {tab:'profile',title:'Глобальный престиж',ms:5000,reward:'prestige'},
  {tab:'analytics',title:'Аналитика · рекорды, активность, прогнозы',ms:10000},
  {tab:'appearance',title:'Оформление · Mutant Green',ms:5000,theme:'mutant'},
@@ -399,6 +458,7 @@ function demoAward(id){
  return a?{kind:'award',name:a[1],award:[a[0],a[1],a[3],a[3],a[4]],...(a[0].id===51?{completion:{date:addDays(START,526),days:527}}:{})}:null;
 }
 function demoRewards(step){
+ if(Number.isInteger(step.rank))return [{kind:'rank',rank:step.rank,name:NAMES[step.rank]}];
  if(step.award){const a=demoAward(step.award);return a?[a]:[];}
  if(step.reward==='combined')return [{kind:'rank',rank:7,name:NAMES[7]},demoAward(6),{kind:'master',k:16,i:3,name:'16 кг · '+RN[3]}].filter(Boolean);
  if(step.reward==='master')return [{kind:'master',k:16,i:6,name:'16 кг · '+RN[6]}];
@@ -479,7 +539,7 @@ document.addEventListener('click',e=>{
  if(action==='prev')return demoGo(demo.index-1);
  if(action==='pause'){demo.paused=!demo.paused;demoRefreshControls();demoSchedule();return;}
  if(b.dataset.awardDetail&&tab==='awards')return demoOpenAward(b.dataset.awardDetail);
- if(b.dataset.tab){const i=DEMO_STEPS.findIndex(s=>s.tab===b.dataset.tab&&!s.reward&&!s.award);if(i>=0){demo.paused=true;demoGo(i);}return;}
+ if(b.dataset.tab){const i=DEMO_STEPS.findIndex(s=>s.tab===b.dataset.tab&&!s.reward&&!s.award&&s.rank===undefined);if(i>=0){demo.paused=true;demoGo(i);}return;}
  if(tab==='record'&&b.type==='submit'){demo.paused=true;demoGo(2);}
 },true);
 document.addEventListener('submit',e=>{if(demo){e.preventDefault();e.stopImmediatePropagation();}},true);

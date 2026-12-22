@@ -244,3 +244,63 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 @keyframes km-finale-draw{to{stroke-dashoffset:0}}
 @keyframes km-finale-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.km-finale-dialog,.km-finale-dialog::backdrop,.km-finale-dialog *, .km-finale-dialog .km-finale-orbit{animation:none!important;opacity:1!important;transform:none!important}.km-finale-dialog .km-finale-print path,.km-finale-dialog .km-finale-check{stroke-dashoffset:0}}
+
+/* Reward ceremonies: one scene per actual reward, scaled by rarity. */
+.km-reward-dialog{--reward-color:#9ca3af;width:min(440px,calc(100vw - 22px));max-width:100%;max-height:calc(100dvh - 24px);padding:16px 16px 12px;border:1px solid var(--reward-color);border-radius:24px;overflow:auto;box-shadow:0 14px 60px #0008,0 0 25px color-mix(in srgb,var(--reward-color) 20%,transparent)}
+.km-reward-dialog[data-rarity=rare]{--reward-color:#60a5fa}
+.km-reward-dialog[data-rarity=epic]{--reward-color:#b388ff}
+.km-reward-dialog[data-rarity=legendary]{--reward-color:#ffb84d}
+.km-reward-dialog[data-rarity=mythic]{--reward-color:#ff657d}
+.km-reward-dialog[data-rarity=absolute]{--reward-color:#91ce5c}
+.km-reward-dialog .primary{margin-top:12px}
+.km-reward-skip{margin:7px 0 0;min-height:40px;width:100%;background:transparent;color:var(--muted);border-color:transparent;font-size:.82rem}
+.km-reward-skip[hidden]{display:none}
+.km-reward-scene{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;overflow:hidden;border-radius:16px;padding:16px 8px 12px;min-height:300px;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--reward-color) 15%,transparent),transparent 68%);animation:km-reward-fade .45s ease both}
+.km-reward-kicker{font-size:10px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--reward-color);font-weight:800;z-index:2;text-align:center}
+.km-reward-stage{position:relative;display:grid;place-items:center;width:min(100%,290px);height:220px;isolation:isolate;overflow:visible}
+.km-reward-fx,.km-reward-sparks,.km-reward-blood{position:absolute;inset:0;pointer-events:none}
+.km-reward-fx{z-index:0;display:grid;place-items:center}
+.km-reward-halo{width:176px;height:176px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--reward-color) 25%,transparent),transparent 70%);animation:km-reward-halo 1.3s ease-out both}
+.km-reward-ring{position:absolute;left:50%;top:50%;width:158px;height:158px;margin:-79px 0 0 -79px;border-radius:50%;border:1px solid var(--reward-color);opacity:0}
+.km-reward-ring.ring-one{animation:km-reward-wave 1.1s ease-out both}
+.km-reward-ring.ring-two,.km-reward-rays{display:none}
+.km-reward-art{position:relative;z-index:1;display:grid;place-items:center;animation:km-reward-unveil .75s cubic-bezier(.16,.78,.24,1) both;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--reward-color) 35%,transparent))}
+.km-reward-art svg{display:block;width:145px;height:145px;max-width:100%;overflow:visible}
+.km-reward-sparks i{position:absolute;top:50%;left:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--reward-color);opacity:0;box-shadow:0 0 7px var(--reward-color);animation:km-reward-spark 1.25s var(--delay) ease-out both}
+.km-reward-scene h2{z-index:2;margin:1px 0 7px;font-size:clamp(22px,6vw,29px);font-weight:850;color:var(--reward-color);line-height:1.14;overflow-wrap:anywhere;animation:km-reward-rise .55s .35s both}
+.km-reward-flavor{margin:0 0 7px;max-width:285px;line-height:1.45;font-size:14px;color:var(--text);animation:km-reward-rise .55s .55s both}
+.km-reward-xp{margin:6px 0;color:var(--reward-color);font-weight:850;font-size:18px;animation:km-reward-rise .5s .7s both}
+.km-reward-counter,.km-reward-demo-loot{margin:5px 0;font-size:12px;color:var(--muted)}
+.km-reward-special{font-size:10px;letter-spacing:.18em;font-weight:850;color:var(--reward-color);margin:0 0 8px;animation:km-reward-rise .8s .9s both}
+.reward-rare .ring-one,.reward-epic .ring-one,.reward-legendary .ring-one,.reward-mythic .ring-one,.reward-absolute .ring-one{border-width:2px;animation:km-reward-wave 1.45s ease-out both}
+.reward-rare .ring-two,.reward-epic .ring-two,.reward-legendary .ring-two,.reward-mythic .ring-two,.reward-absolute .ring-two{display:block;border-style:dashed;width:184px;height:184px;margin:-92px 0 0 -92px;animation:km-reward-orbit-in 5s .12s ease-out both}
+.reward-epic .km-reward-art{animation:km-reward-orbit-unveil 1.1s cubic-bezier(.14,.7,.18,1) both}
+.reward-legendary .km-reward-rays,.reward-mythic .km-reward-rays,.reward-absolute .km-reward-rays{display:block;position:absolute;width:260px;height:260px;border-radius:50%;background:repeating-conic-gradient(from 10deg,transparent 0deg 12deg,color-mix(in srgb,var(--reward-color) 22%,transparent) 15deg,transparent 19deg 30deg);mask-image:radial-gradient(circle,transparent 8%,black 36%,transparent 71%);animation:km-reward-rays 5s .2s ease-out both}
+.reward-legendary .km-reward-art,.reward-mythic .km-reward-art{animation:km-reward-orbit-unveil 1.3s cubic-bezier(.15,.7,.25,1) both;filter:drop-shadow(0 0 20px color-mix(in srgb,var(--reward-color) 55%,transparent))}
+.reward-mythic .km-reward-halo,.reward-absolute .km-reward-halo{width:220px;height:220px;animation:km-reward-halo 1.8s ease-out both}
+.reward-blood{background:radial-gradient(ellipse at 50% 43%,#a9143340 0,transparent 68%),linear-gradient(180deg,#64112622,transparent 70%);border:1px solid #ff657d40}
+.reward-blood .km-reward-art{filter:drop-shadow(0 0 17px #ff315e99) sepia(.85) saturate(2.3) hue-rotate(302deg);animation:km-blood-reveal 1.65s ease-out both}
+.reward-blood .km-reward-ring.ring-two{border-style:solid;border-color:#ff315e;box-shadow:0 0 12px #ff315e55}
+.km-reward-blood{overflow:hidden}
+.km-reward-blood b{position:absolute;left:var(--x);top:0;width:var(--drop-size);height:calc(var(--drop-size)*1.55);background:linear-gradient(150deg,#ff657d,#84132b 60%,#310912);border-radius:55% 55% 65% 65%;box-shadow:0 0 10px #ff345877;opacity:0;animation:km-blood-drop 1.65s var(--drop-delay) ease-in both}
+.reward-mutant{background:radial-gradient(ellipse at 50% 42%,#5cce4950 0,transparent 66%),linear-gradient(180deg,#0c2b1833,transparent 70%);border:1px solid #91ce5c55}
+.reward-mutant .km-reward-stage{height:245px}
+.reward-mutant .km-reward-art{filter:drop-shadow(0 0 20px #91ce5c99);animation:km-mutant-reveal 1.75s cubic-bezier(.1,.75,.17,1) both}
+.reward-mutant .km-super-mutant{width:188px;height:205px}
+.km-super-eyes,.km-super-bolts{animation:km-super-charge .9s 1.1s ease-out both}
+.reward-mutant .ring-one{animation:km-reward-wave 1.8s .25s ease-out both}
+@keyframes km-reward-fade{from{opacity:.35}to{opacity:1}}
+@keyframes km-reward-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes km-reward-unveil{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+@keyframes km-reward-halo{from{opacity:.1;transform:scale(.5)}to{opacity:.9;transform:scale(1.1)}}
+@keyframes km-reward-wave{0%{opacity:0;transform:scale(.5)}35%{opacity:.8}100%{opacity:.2;transform:scale(1.12)}}
+@keyframes km-reward-orbit-in{0%{opacity:0;transform:rotate(-55deg) scale(.8)}30%{opacity:.65}100%{opacity:.4;transform:rotate(65deg) scale(1)}}
+@keyframes km-reward-orbit-unveil{0%{opacity:0;transform:translateY(18px) scale(.58) rotate(-8deg)}75%{opacity:1;transform:translateY(-3px) scale(1.05) rotate(0)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes km-reward-spark{0%{opacity:0;transform:rotate(var(--a)) translateX(24px) scale(.5)}30%{opacity:.95}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--dist)) scale(.2)}}
+@keyframes km-reward-rays{0%{opacity:0;transform:scale(.7) rotate(-14deg)}35%{opacity:.9}100%{opacity:.55;transform:scale(1.15) rotate(15deg)}}
+@keyframes km-blood-reveal{0%{opacity:0;transform:translateY(13px) scale(.72);filter:brightness(.25) saturate(2)}65%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 17px #ff315e99) sepia(.85) saturate(2.3) hue-rotate(302deg)}}
+@keyframes km-blood-drop{0%{opacity:0;transform:translateY(-18px) scale(.6)}20%{opacity:.9}83%{opacity:.7}100%{opacity:0;transform:translateY(230px) scale(1.35,.7)}}
+@keyframes km-mutant-reveal{0%{opacity:0;transform:translateY(42px) scale(.55);filter:brightness(.18)}50%{opacity:.8;filter:brightness(.7)}82%{opacity:1;transform:translateY(-5px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 20px #91ce5c99)}}
+@keyframes km-super-charge{0%{opacity:0}100%{opacity:1}}
+@media(max-height:650px){.km-reward-stage{height:185px}.reward-mutant .km-reward-stage{height:210px}.reward-mutant .km-super-mutant{height:180px}.km-reward-scene{min-height:260px;padding-top:10px}}
+@media(prefers-reduced-motion:reduce){.km-reward-dialog *, .km-reward-scene{animation:none!important;transform:none!important;opacity:1!important}.km-reward-sparks,.km-reward-blood,.km-reward-rays{display:none!important}.km-reward-ring{opacity:.35!important}}
