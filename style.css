@@ -332,3 +332,38 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 @keyframes km-ultimate-debris{0%{opacity:0;transform:scale(.4)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(.35)}}
 @media(max-height:650px){.reward-mutant .km-reward-stage{height:clamp(175px,41dvh,255px)}.reward-mutant{padding-top:8px}.reward-mutant h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.km-ultimate-door,.km-ultimate-reactor,.km-ultimate-shock,.km-ultimate-debris{display:none!important}.km-ultimate-portrait{filter:none!important}}
+
+/* The third demo step is a synthetic workout receipt, not another reward ceremony. */
+.km-demo-workout-result{display:flex;align-items:center;gap:11px;margin:0 0 13px;padding:14px 12px;border:1px solid var(--green);border-radius:14px;background:color-mix(in srgb,var(--green) 10%,var(--panel));animation:km-reward-rise .65s ease-out both}
+.km-demo-workout-check{display:grid;place-items:center;flex:0 0 36px;height:36px;background:var(--green);color:var(--on-accent);border-radius:50%;font-size:22px;font-weight:900}
+.km-demo-workout-result>div:nth-child(2){flex:1;min-width:0}
+.km-demo-workout-result strong,.km-demo-workout-result small{display:block;line-height:1.45}
+.km-demo-workout-result small{font-size:11px;color:var(--muted)}
+.km-demo-workout-result>b{color:var(--green);font-size:clamp(13px,4vw,18px);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.km-demo-workout-result{animation:none}}
+/* 366-day mythic cinematic: the legend emerges from a boiling crimson veil. */
+.km-reward-dialog[data-special=blood]{width:min(490px,calc(100vw - 14px));padding:8px;background:#100709;border-color:#fb3a56;box-shadow:0 0 45px #f1264944,0 20px 80px #000c;color:#f7d7db}
+.reward-blood{background:radial-gradient(ellipse at 50% 32%,#591523 0,#200a11 55%,#0e0609 88%);border:1px solid #ff486866;padding:12px 5px 12px;--reward-color:#ff738a!important}
+.reward-blood .km-reward-stage{width:100%;height:clamp(220px,48dvh,420px);margin:5px 0 14px;overflow:hidden;border-radius:10px;background:#100709}
+.reward-blood .km-reward-art{width:100%;height:100%;animation:none;filter:none}
+.km-blood-mutant{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse,#5d1422,#100709 70%)}
+.km-blood-fallback{position:absolute;inset:11% 22%;display:grid;place-items:center;filter:sepia(.85) saturate(2.3) hue-rotate(302deg) drop-shadow(0 0 15px #fa385d);z-index:0}
+.km-blood-fallback svg{width:100%;height:100%;max-height:100%}
+.km-blood-portrait{position:absolute;inset:0;z-index:1;background-image:url("mythic-biktor-v186.png");background-size:contain;background-repeat:no-repeat;background-position:center;animation:km-blood-portrait-reveal 4.6s cubic-bezier(.12,.72,.18,1) both}
+.km-blood-veil{position:absolute;inset:-12%;z-index:2;background:radial-gradient(ellipse at 40% 35%,#9d1f36b0,transparent 50%),radial-gradient(ellipse at 68% 62%,#5f0d1d 0,transparent 58%),linear-gradient(145deg,#0b0407,#360916,#080407);animation:km-blood-veil-away 3.2s ease-in-out both}
+.km-blood-core{position:absolute;z-index:3;inset:0;background:radial-gradient(ellipse at 55% 27%,#ffc5ce 0,#ff365c99 4%,#f01d3d44 15%,transparent 38%);animation:km-blood-core-ignite 2.8s ease-in-out both;pointer-events:none}
+.km-blood-ripple{position:absolute;z-index:4;top:27%;left:55%;width:80%;aspect-ratio:1;border:3px solid #ff6982;border-radius:50%;box-shadow:0 0 25px #ff2147,inset 0 0 16px #ff2147;animation:km-ultimate-shock 1.8s 1.35s ease-out both;pointer-events:none}
+.km-blood-ripple.second{animation-delay:1.75s;border-width:1px}
+.km-blood-crimson{position:absolute;inset:0;z-index:4;pointer-events:none}
+.km-blood-crimson i{position:absolute;top:var(--y);left:var(--x);width:var(--s);height:calc(var(--s)*1.5);border-radius:60% 40% 65% 65%;background:linear-gradient(145deg,#ffc0cc,#f02a4d 40%,#780e20 80%);box-shadow:0 0 10px #f33b5d99;animation:km-blood-crimson-rain 2s calc(1.2s + var(--d)) ease-in both}
+.km-blood-vignette{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(0deg,#100709 0,transparent 15%,transparent 85%,#100709 100%);box-shadow:inset 0 0 15px #100709}
+.reward-blood .km-reward-special{color:#ff8599;font-size:10px;letter-spacing:.22em;animation:km-reward-rise .8s 3s both}
+.reward-blood h2{color:#ffc3ce;text-shadow:0 0 18px #ff315e99;font-size:clamp(25px,7vw,36px);animation:km-reward-rise .8s 3.25s both}
+.reward-blood .km-reward-flavor{color:#f7d7db;animation:km-reward-rise .7s 3.5s both}
+.reward-blood .km-reward-xp{animation:km-reward-rise .6s 3.7s both}
+@keyframes km-blood-portrait-reveal{0%,12%{opacity:.08;transform:scale(1.28);filter:brightness(.25)}40%{opacity:.75;transform:scale(1.18);filter:brightness(.7)}65%{opacity:1;transform:scale(1.06);filter:brightness(1.12)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes km-blood-veil-away{0%,20%{opacity:1;transform:scale(1)}50%{opacity:.85;transform:scale(1.1) rotate(-8deg)}100%{opacity:0;transform:scale(1.65) rotate(-18deg)}}
+@keyframes km-blood-core-ignite{0%{opacity:0;transform:scale(.25)}42%{opacity:.85;transform:scale(.75)}60%{opacity:.95;transform:scale(1.15)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes km-blood-crimson-rain{0%{opacity:0;transform:scale(.3)}20%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(35deg) scale(.35)}}
+@media(max-height:650px){.reward-blood .km-reward-stage{height:clamp(175px,41dvh,255px)}.reward-blood{padding-top:8px}.reward-blood h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.km-blood-veil,.km-blood-core,.km-blood-ripple,.km-blood-crimson{display:none!important}.km-blood-portrait{filter:none!important}}

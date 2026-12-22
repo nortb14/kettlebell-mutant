@@ -54,3 +54,17 @@ test('absolute scene includes cinematic portrait, fallback, fracture and shock; 
  assert.match(sw,/'ultimate-mutant-v185.png'/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-ultimate-door[^}]+display:none!important/);
 });
+
+test('mythic rank and award share a unique crimson cinematic, not the absolute art',()=>{
+ const {ctx}=fixture(),a=award(49,4,'Биктор Влуд'),r={kind:'rank',rank:14,name:'Биктор Влуд'};
+ for(const reward of [a,r]){
+  const html=ctx.rewardScene(reward,0,0,1);
+  for(const s of ['km-blood-portrait','km-blood-fallback','km-blood-veil','km-blood-core','km-blood-ripple','km-blood-crimson'])assert.ok(html.includes(s));
+  assert.doesNotMatch(html,/km-ultimate-portrait/);
+ }
+ assert.doesNotMatch(ctx.rewardScene(award(50,5,'Гирьевой мутант'),0,0,1),/km-blood-portrait/);
+ assert.equal(ctx.combineSpecialRewards([r,a]).length,1);
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8'),sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
+ assert.match(css,/url\("mythic-biktor-v186.png"\)/);assert.match(sw,/'mythic-biktor-v186.png'/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-blood-veil[^}]+display:none!important/);
+});

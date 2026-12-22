@@ -18,7 +18,7 @@ test('demo uses synthetic data; exit restores the original history, theme and vi
  ctx.stopDemo();assert.equal(ctx.demo,null);assert.equal(ctx.tab,'pulse');assert.equal(ctx.month,'2026-12');assert.equal(ctx.activityOffset,2);assert.equal(ctx.theme,'mutant');assert.equal(JSON.stringify(ctx.rows),real);
 });
 test('demo has all tabs, actual award previews for all 51 cards and independent reward sequences',()=>{
- const {ctx,site}=fixture();ctx.startDemo();ctx.demoGo(2);assert.equal(site.dialogs.at(-1).gained,1);assert.equal(site.dialogs.at(-1).list.length,3);
+ const {ctx,site}=fixture();ctx.startDemo();ctx.demoGo(2);assert.equal(site.dialogs.length,0);assert.match(ctx.demoWorkoutResult(ctx.stats()),/\+100 XP/);
  ctx.demoGo(3);assert.equal(ctx.tab,'awards');
  for(let i=1;i<=51;i++){ctx.demoOpenAward(i);const item=site.dialogs.at(-1).list[0];assert.equal(item.award[0].id,i);assert.equal(item.award[2],item.award[3]);ctx.demoClosePreview();}
  ctx.demoGo(11);assert.equal(ctx.tab,'arsenal');ctx.demoGo(13);assert.equal(ctx.tab,'profile');ctx.demoGo(21);assert.equal(ctx.tab,'analytics');ctx.demoGo(24);assert.equal(ctx.demo,null);
@@ -31,4 +31,13 @@ test('demo activation is blocked during an active write/sync and never persists 
  assert.match(source,/save=\(k,v\)=>\{if\(!demo\)localStorage\.setItem/);
  assert.match(source,/function safeToReload\(\)\{return !demo/);
  ctx.stopDemo();
+});
+
+test('demo workout updates synthetic history by exactly one day, even when replayed or using multiple weights',()=>{
+ const {ctx,site}=fixture();ctx.startDemo();const before=ctx.stats(),real=JSON.stringify(ctx.rows);
+ ctx.demoGo(1);assert.equal(ctx.stats().n,before.n);ctx.demo.workoutWeights=[16,24];ctx.demoGo(2);
+ const after=ctx.stats();assert.equal(after.n,before.n+1);assert.equal(after.sessions,before.sessions+1);assert.equal(site.dialogs.length,0);
+ assert.equal(after.rs.filter(r=>r.id==='demo-workout').length,2);assert.match(ctx.demoWorkoutResult(after),/\+100 XP/);
+ ctx.demoGo(2);assert.equal(ctx.stats().n,after.n);ctx.demoGo(0);assert.equal(ctx.stats().n,before.n);
+ ctx.demoGo(2);assert.equal(ctx.stats().n,after.n);ctx.stopDemo();assert.equal(JSON.stringify(ctx.rows),real);
 });
