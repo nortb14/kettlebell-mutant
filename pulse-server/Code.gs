@@ -1,7 +1,7 @@
 // Private Google Apps Script project: copy this file there, never publish secrets.
 const TZ='Europe/Moscow',START='2026-11-18',APP_URL='https://nortb14.github.io/kettlebell-mutant/';
 const LEVELS=[0,5,10,20,35,50,75,100,125,150,190,230,275,320,366,400,450,520,600,690,780];
-const ACHIEVEMENT_DAYS=[1,3,5,7,10,12,15,18,20,21,25,30,35,40,45,50,55,60,70,75,90,100,125,150,183,200,225,250,275,300,325,350,366];
+const ACHIEVEMENT_DAYS=[1,3,5,7,10,12,15,18,20,21,25,30,35,40,45,50,55,60,70,75,90,100,125,150,183,200,225,250,275,300,325,350,366,400];
 const MASTER=[1,10,25,50,100,130,260,390,520,650,780];
 const SLOTS={day:'13:00',evening:'22:45'};
 const MESSAGES = {

@@ -203,3 +203,44 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 .km-demo-modal-controls{margin:10px 0 0}
 .km-demo-launch{display:grid;gap:6px;margin-top:14px}
 .km-demo-launch button{min-height:44px}
+
+/* The final, personal achievement intentionally has no XP meter or rarity progress. */
+.km-finale-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;padding:20px 14px;text-align:center;background:linear-gradient(155deg,var(--panel) 20%,var(--bg));border:1px solid var(--line);border-radius:18px;color:var(--text);min-height:220px;overflow:hidden}
+.km-finale-card .km-finale-glyph{width:96px;height:96px;margin:0;color:var(--muted)}
+.km-finale-card strong{font-size:1.25rem;line-height:1.25}
+.km-finale-card small{color:var(--muted)}
+.km-finale-card-note{font-size:.8rem;color:var(--muted)}
+.km-finale-earned{border-color:#91ce5c;background:radial-gradient(ellipse at 50% 0,#91ce5c22 0,transparent 65%),var(--panel);box-shadow:0 0 20px #91ce5c16}
+.km-finale-earned .km-finale-glyph,.km-finale-earned .km-finale-card-note{color:var(--gold)}
+.km-finale-kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:750}
+.km-finale-dialog{width:min(440px,calc(100vw - 24px));max-width:100%;max-height:calc(100dvh - 28px);overflow-y:auto;box-sizing:border-box;padding:20px 18px 18px;border:1px solid #91ce5c;border-radius:26px;background:radial-gradient(ellipse at 50% 8%,#91ce5c22 0,transparent 48%),var(--panel);color:var(--text);box-shadow:0 0 48px #91ce5c22;text-align:center}
+.km-finale-dialog::backdrop{background:#080b0aeb;animation:km-finale-fade .65s ease both}
+.km-finale-dialog[open]{animation:km-finale-enter .85s cubic-bezier(.2,.65,.25,1) both}
+.km-finale-dialog .km-finale-glyph{width:116px;height:116px;display:block;margin:4px auto;color:var(--gold)}
+.km-finale-dialog .km-finale-orbit{transform-origin:70px 70px;animation:km-finale-orbit 22s linear infinite}
+.km-finale-dialog .km-finale-print path,.km-finale-dialog .km-finale-check{stroke-dasharray:100;stroke-dashoffset:100;animation:km-finale-draw 1.25s cubic-bezier(.2,.7,.25,1) forwards}
+.km-finale-dialog .km-finale-print path:nth-child(2){animation-delay:.16s}
+.km-finale-dialog .km-finale-print path:nth-child(3){animation-delay:.32s}
+.km-finale-dialog .km-finale-print path:nth-child(4){animation-delay:.48s}
+.km-finale-dialog .km-finale-check{animation-delay:1.3s;animation-duration:.55s;stroke:var(--gold)}
+.km-finale-dialog h2{font-size:clamp(24px,6vw,32px);margin:0 0 13px;letter-spacing:-.02em;animation:km-finale-enter .7s .45s both}
+.km-finale-duration{display:grid;gap:2px;padding:9px 0 15px;border-bottom:1px solid var(--line);animation:km-finale-enter .7s .85s both}
+.km-finale-duration small,.km-finale-duration span{font-size:12px;color:var(--muted)}
+.km-finale-duration strong{font-size:clamp(36px,10vw,54px);font-weight:850;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.km-finale-letter{font-size:15px;line-height:1.5;margin:14px 0}
+.km-finale-letter p{margin:0 0 11px;animation:km-finale-enter .7s both}
+.km-finale-letter p:nth-child(1){animation-delay:1.2s}
+.km-finale-letter p:nth-child(2){animation-delay:1.6s}
+.km-finale-letter p:nth-child(3){animation-delay:2s}
+.km-finale-letter p:nth-child(4){animation-delay:2.4s}
+.km-finale-letter p:nth-child(5){animation-delay:2.8s}
+.km-finale-here{font-size:19px;font-weight:800;color:var(--gold)}
+.km-finale-pride{font-weight:750}
+.km-finale-signature{font-size:12px;letter-spacing:.1em;color:var(--gold);font-weight:750;margin:16px 0 4px;animation:km-finale-enter .7s 3s both}
+.km-finale-date{display:block;font-size:11px;color:var(--muted);margin-bottom:10px}
+.km-finale-dialog .primary{width:100%;min-height:44px;margin-top:8px}
+@keyframes km-finale-enter{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}
+@keyframes km-finale-fade{from{opacity:0}to{opacity:1}}
+@keyframes km-finale-draw{to{stroke-dashoffset:0}}
+@keyframes km-finale-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.km-finale-dialog,.km-finale-dialog::backdrop,.km-finale-dialog *, .km-finale-dialog .km-finale-orbit{animation:none!important;opacity:1!important;transform:none!important}.km-finale-dialog .km-finale-print path,.km-finale-dialog .km-finale-check{stroke-dashoffset:0}}
