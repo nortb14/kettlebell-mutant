@@ -367,3 +367,51 @@ button[data-tab="record"] .mutation-dna{width:24px;height:24px}
 @keyframes km-blood-crimson-rain{0%{opacity:0;transform:scale(.3)}20%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(35deg) scale(.35)}}
 @media(max-height:650px){.reward-blood .km-reward-stage{height:clamp(175px,41dvh,255px)}.reward-blood{padding-top:8px}.reward-blood h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.km-blood-veil,.km-blood-core,.km-blood-ripple,.km-blood-crimson{display:none!important}.km-blood-portrait{filter:none!important}}
+
+/* Golden forge: legendary ranks and achievement emblems are cast in molten iron. */
+.km-reward-dialog[data-ceremony=forge]{width:min(490px,calc(100vw - 14px));padding:8px;background:#100d08;border-color:var(--reward-color);box-shadow:0 0 45px color-mix(in srgb,var(--reward-color) 35%,transparent),0 20px 80px #000c;color:#f6e3bd}
+.reward-forged{--forge-light:#ffe4a0;--forge-hot:#ffb648;--forge-shadow:#ae5f0b;--forge-dark:#100d08;background:radial-gradient(ellipse at 50% 32%,#74440e 0,#21180c 55%,#100d08 88%);border:1px solid #e6aa4466;padding:12px 5px 12px}
+.reward-forged.reward-mythic{--forge-light:#ffd0d8;--forge-hot:#ff5573;--forge-shadow:#a41032;--forge-dark:#100709;background:radial-gradient(ellipse at 50% 32%,#591523 0,#200a11 55%,#100709 88%);border-color:#fb3a5666}
+.reward-forged .km-reward-stage{width:100%;height:clamp(220px,47dvh,402px);margin:5px 0 14px;overflow:hidden;border-radius:10px;background:var(--forge-dark)}
+.reward-forged .km-reward-art{width:100%;height:100%;animation:none;filter:none}
+.km-forge-stage{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,var(--forge-shadow),var(--forge-dark) 74%)}
+.km-forge-backdrop{position:absolute;inset:0;z-index:0;background:url("legendary-forge-v187.png") center/cover no-repeat;animation:km-forge-backdrop 5.3s ease-out both}
+.km-forge-crimson .km-forge-backdrop{filter:hue-rotate(-55deg) saturate(1.4)}
+.km-forge-aura{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--forge-hot) 75%,transparent),transparent 56%);animation:km-forge-aura 3.6s ease-out both}
+.km-forge-ring{position:absolute;top:45%;left:50%;width:min(68%,265px);aspect-ratio:1;z-index:2;border:2px solid var(--forge-hot);border-radius:50%;box-shadow:0 0 15px var(--forge-shadow),inset 0 0 12px var(--forge-shadow);animation:km-forge-ring 3.8s .15s ease-out both;pointer-events:none}
+.km-forge-ring.outer{border-style:dashed;border-width:2px}
+.km-forge-ring.inner{width:min(57%,222px);border-width:1px;animation-delay:.4s;animation-name:km-forge-ring-inner}
+.km-forge-chain{position:absolute;z-index:3;top:-9%;width:24px;height:65%;border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 7px,#b98b49 8px 11px,#3e2b1a 12px 14px,transparent 15px 23px),linear-gradient(90deg,transparent,#6f512b 24%,#211a12 48%,#9d7948 75%,transparent);box-shadow:0 0 8px #000;animation:km-forge-chain-break 2.7s ease-in both;left:22%;--chain-x:-70px;--chain-r:25deg}
+.km-forge-chain.right{left:72%;--chain-x:70px;--chain-r:-25deg}
+.km-forge-emblem{position:absolute;left:50%;top:45%;width:clamp(132px,55%,220px);aspect-ratio:1;z-index:4;display:grid;place-items:center;animation:km-forge-emblem 4.2s cubic-bezier(.15,.72,.2,1) both}
+.km-forge-emblem svg{width:100%;height:100%;max-height:100%;filter:sepia(.85) saturate(2.1) hue-rotate(354deg) drop-shadow(0 0 10px var(--forge-hot)) drop-shadow(0 0 23px var(--forge-shadow))}
+.km-forge-crimson .km-forge-emblem svg{filter:sepia(.9) saturate(2.6) hue-rotate(302deg) drop-shadow(0 0 12px var(--forge-hot))}
+.km-forge-strike{position:absolute;top:-10%;left:50%;width:3px;height:75%;border-radius:50%;z-index:5;background:linear-gradient(0deg,transparent,var(--forge-light),transparent);box-shadow:0 0 25px var(--forge-hot);animation:km-forge-strike 1.25s 1.12s ease-out both;pointer-events:none}
+.km-forge-wave{position:absolute;z-index:5;top:45%;left:50%;width:min(90%,335px);aspect-ratio:1;border:2px solid var(--forge-light);border-radius:50%;box-shadow:0 0 23px var(--forge-hot),inset 0 0 12px var(--forge-hot);animation:km-ultimate-shock 1.8s 1.5s ease-out both;pointer-events:none}
+.km-forge-wave.echo{animation-delay:1.85s;border-width:1px}
+.km-forge-sparks{position:absolute;inset:0;z-index:5;pointer-events:none}
+.km-forge-sparks i{position:absolute;top:var(--y);left:var(--x);width:var(--s);height:calc(var(--s)*1.5);background:var(--forge-light);box-shadow:0 0 8px var(--forge-hot);border-radius:2px;animation:km-forge-spark 2.3s calc(1.4s + var(--d)) ease-out both}
+.km-forge-vignette{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(0deg,var(--forge-dark),transparent 16%,transparent 90%,var(--forge-dark));box-shadow:inset 0 0 16px var(--forge-dark)}
+.reward-forged .km-reward-special{color:var(--forge-light);font-size:10px;letter-spacing:.22em;animation:km-reward-rise .7s 2.9s both}
+.reward-forged h2{color:var(--forge-light);text-shadow:0 0 16px var(--forge-shadow);font-size:clamp(22px,6vw,32px);animation:km-reward-rise .8s 3.15s both}
+.reward-forged .km-reward-flavor{color:#f6e3bd;animation:km-reward-rise .7s 3.4s both}
+.reward-forged.reward-mythic .km-reward-flavor{color:#f7d7db}
+.reward-forged .km-reward-xp{animation:km-reward-rise .6s 3.6s both}
+@keyframes km-forge-backdrop{0%{opacity:.25;transform:scale(1.12)}45%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes km-forge-aura{0%{opacity:0;transform:scale(.5)}42%{opacity:.85;transform:scale(.85)}62%{opacity:.65;transform:scale(1.1)}100%{opacity:.24;transform:scale(1)}}
+@keyframes km-forge-ring{0%{opacity:0;transform:translate(-50%,-50%) rotate(-100deg) scale(.45)}45%{opacity:.9;transform:translate(-50%,-50%) rotate(-15deg) scale(1.05)}100%{opacity:.65;transform:translate(-50%,-50%) rotate(20deg) scale(1)}}
+@keyframes km-forge-ring-inner{0%{opacity:0;transform:translate(-50%,-50%) rotate(100deg) scale(.5)}45%{opacity:.9;transform:translate(-50%,-50%) rotate(25deg) scale(1.05)}100%{opacity:.65;transform:translate(-50%,-50%) rotate(-20deg) scale(1)}}
+@keyframes km-forge-chain-break{0%,34%{opacity:1;transform:rotate(0)}57%{opacity:.95;transform:rotate(var(--chain-r)) translateY(22px)}100%{opacity:0;transform:translate(var(--chain-x),90%) rotate(var(--chain-r))}}
+@keyframes km-forge-emblem{0%{opacity:.12;transform:translate(-50%,-42%) scale(.56);filter:brightness(.25)}24%{opacity:.9;transform:translate(-50%,-50%) scale(.78);filter:brightness(.6)}42%{opacity:1;transform:translate(-50%,-54%) scale(1.12);filter:brightness(1.45)}65%{transform:translate(-50%,-50%) scale(.98);filter:brightness(1.1)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
+@keyframes km-forge-strike{0%{opacity:0;transform:translateY(-25%) scaleY(.5)}28%{opacity:.9;transform:translateY(0) scaleY(1)}100%{opacity:0;transform:translateY(10%) scaleY(.1)}}
+@keyframes km-forge-spark{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(85deg) scale(.25)}}
+/* Biktor: an engraved crimson seal fractures before the portrait appears. */
+.km-blood-seal{position:absolute;z-index:3;left:50%;top:43%;width:64%;aspect-ratio:1;border:2px solid #ff637c;border-radius:50%;background:repeating-conic-gradient(from 20deg,#ff365e45 0deg 2deg,transparent 2deg 30deg);box-shadow:0 0 18px #ff2147,inset 0 0 24px #ff2147;animation:km-blood-seal-break 2.8s ease-in-out both;pointer-events:none}
+.km-blood-seal::before,.km-blood-seal::after{content:'';position:absolute;inset:9%;border:1px dashed #ffa4b2;border-radius:50%}
+.km-blood-seal::after{inset:23%;border:2px solid #ff839b;transform:rotate(45deg);border-radius:20%}
+.km-blood-shards{position:absolute;z-index:5;inset:0;pointer-events:none}
+.km-blood-shards i{position:absolute;left:50%;top:43%;width:18px;height:27px;margin:-9px;background:linear-gradient(135deg,#ffcad5,#ff365c 35%,#54101a 65%,#180509);clip-path:polygon(40% 0,100% 30%,73% 100%,0 65%);animation:km-blood-seal-shard 1.65s calc(1.4s + var(--d)) ease-out both}
+@keyframes km-blood-seal-break{0%{opacity:0;transform:translate(-50%,-50%) rotate(-75deg) scale(.55)}42%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(.98)}58%{opacity:.9;transform:translate(-50%,-50%) rotate(12deg) scale(1.15)}100%{opacity:0;transform:translate(-50%,-50%) rotate(28deg) scale(1.6)}}
+@keyframes km-blood-seal-shard{0%{opacity:0;transform:rotate(var(--a)) translateX(21px) scale(.25)}24%{opacity:.95}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--dist)) rotate(80deg) scale(.45)}}
+@media(max-height:650px){.reward-forged .km-reward-stage{height:clamp(175px,41dvh,255px)}.reward-forged h2{font-size:25px}.km-forge-emblem{width:min(46%,145px)}}
+@media(prefers-reduced-motion:reduce){.km-forge-chain,.km-forge-strike,.km-forge-wave,.km-forge-sparks,.km-blood-seal,.km-blood-shards{display:none!important}.km-forge-ring,.km-forge-emblem{transform:translate(-50%,-50%)!important}.km-forge-ring{opacity:.65!important}.km-forge-aura{opacity:.24!important}}

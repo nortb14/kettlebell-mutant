@@ -1,5 +1,5 @@
-const CACHE='kettlebell-mutant-v1-8-6';
-const FILES=['./','index.html','style.css?v=1.8.6','app.js?v=1.8.6','pulse-config.js?v=1.8.6','pulse.js?v=1.8.6','manifest.webmanifest','icon-192.png','icon-512.png','ultimate-mutant-v185.png','mythic-biktor-v186.png'];
+const CACHE='kettlebell-mutant-v1-8-7';
+const FILES=['./','index.html','style.css?v=1.8.7','app.js?v=1.8.7','pulse-config.js?v=1.8.7','pulse.js?v=1.8.7','manifest.webmanifest','icon-192.png','icon-512.png','ultimate-mutant-v185.png','mythic-biktor-v186.png','legendary-forge-v187.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kettlebell-mutant-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

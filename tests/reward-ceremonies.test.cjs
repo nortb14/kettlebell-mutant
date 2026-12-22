@@ -68,3 +68,25 @@ test('mythic rank and award share a unique crimson cinematic, not the absolute a
  assert.match(css,/url\("mythic-biktor-v186.png"\)/);assert.match(sw,/'mythic-biktor-v186.png'/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-blood-veil[^}]+display:none!important/);
 });
+
+test('all legendary achievements and ranks get the cinematic forge while lower rarities remain unchanged',()=>{
+ const {ctx}=fixture();
+ for(let id=42;id<=48;id++){
+  const html=ctx.rewardScene(award(id,3,'Легенда'),0,0,1);
+  for(const s of ['reward-forged','km-forge-backdrop','km-forge-emblem','km-forge-chain','km-forge-strike','km-forge-wave','km-forge-sparks'])assert.ok(html.includes(s));
+ }
+ for(let rank=10;rank<=13;rank++)assert.match(ctx.rewardScene({kind:'rank',rank,name:'Легенда'},0,0,1),/km-forge-stage/);
+ assert.match(ctx.rewardScene({kind:'rank',prestige:5,name:'Престиж V'},0,0,1),/km-forge-crimson/);
+ assert.doesNotMatch(ctx.rewardScene(award(31,2),0,0,1),/km-forge-stage/);
+ assert.doesNotMatch(ctx.rewardScene({kind:'master',i:6,k:16,name:'Мастерство'},0,0,1),/km-forge-stage/);
+ const d=ctx.showUnlocks([award(42,3)],0);assert.equal(d.dataset.ceremony,'forge');
+});
+test('Biktor has a distinct fracturing crimson seal, and the absolute scene remains separate',()=>{
+ const {ctx}=fixture(),blood=ctx.rewardScene(award(49,4,'Биктор Влуд'),0,0,1),ultimate=ctx.rewardScene(award(50,5,'Гирьевой мутант'),0,0,1);
+ assert.match(blood,/km-blood-seal/);assert.match(blood,/km-blood-shards/);assert.doesNotMatch(blood,/km-forge-stage/);
+ assert.doesNotMatch(ultimate,/km-blood-seal|km-forge-stage/);
+ const css=fs.readFileSync(path.join(__dirname,'..','style.css'),'utf8'),sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
+ assert.match(css,/legendary-forge-v187.png/);assert.match(sw,/'legendary-forge-v187.png'/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.km-forge-chain[^}]+display:none!important/);
+ assert.match(source,/i===15\?'Абсолютный'/);
+});
